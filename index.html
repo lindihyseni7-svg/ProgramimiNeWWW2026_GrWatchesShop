@@ -21,6 +21,7 @@
             <nav class="menu" id="menu">
                 <a href="#home">Ballina</a>
                 <a href="#koleksioni">Koleksioni</a>
+                <a href="#terejat">Te rejat</a>
                 <a href="#artikulli">Artikulli</a>
                 <a href="#kontakt">Kontakt</a>
             </nav>
@@ -250,6 +251,9 @@
             <p class="bosh" id="mesazhiBosh">Nuk u gjet asnje produkt.</p>
         </section>
 
+        <!-- PJESA ME REACT: "Te rejat" dhe "Kujdesi per oren" (kodi eshte ne folderin src) -->
+        <div id="root"></div>
+
         <!-- ARTIKULLI: foto majtas, teksti djathtas -->
         <section class="artikulli" id="artikulli">
             <div class="kontejner artikulli-grid">
@@ -283,7 +287,7 @@
     <footer>
         <div class="kontejner footer-teksti">
             <a class="logo" href="#home"><span>W</span> WATCHES</a>
-            <p>Projekt akademik: HTML5, CSS3 dhe JavaScript</p>
+            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React</p>
         </div>
     </footer>
 
@@ -307,6 +311,10 @@
     <!-- NJOFTIMI -->
     <div class="njoftimi" id="njoftimi"></div>
 
-    <script src="script.js"></script>
+    <!-- JavaScript me DOM -->
+    <script type="module" src="/script.js"></script>
+
+    <!-- React (fillon nga src/main.jsx) -->
+    <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
