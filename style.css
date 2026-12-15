@@ -1,0 +1,696 @@
+/* =========================================
+   1. BAZA
+   ========================================= */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: #222222;
+    background: white;
+    font-family: "Manrope", Arial, sans-serif;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 16px;
+    font-size: 70px;
+    line-height: 1.1;
+}
+
+h2 {
+    margin-bottom: 14px;
+    font-size: 40px;
+    line-height: 1.2;
+}
+
+/* Ky "kontejner" e mban permbajtjen ne mes te faqes */
+.kontejner {
+    width: 1160px;
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.titull-i-vogel {
+    margin: 0 0 14px 0;
+    color: #b78338;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   2. BUTONAT
+   ========================================= */
+.butoni-kryesor,
+.butoni-shto {
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background: #17191d;
+    padding: 14px 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.butoni-kryesor:hover,
+.butoni-shto:hover {
+    background: #b78338;
+}
+
+/* =========================================
+   3. KRYET (header + menu)
+   ========================================= */
+.kreu {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+    border-bottom: 1px solid #dddddd;
+}
+
+.navigimi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+}
+
+.logo {
+    color: #17191d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+    margin-right: 8px;
+    text-align: center;
+    color: white;
+    background: #17191d;
+}
+
+.menu {
+    display: flex;
+}
+
+.menu a {
+    margin-left: 28px;
+    color: #222222;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    color: #b78338;
+}
+
+.menu-butoni {
+    display: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.veprimet {
+    display: flex;
+    align-items: center;
+}
+
+.favoritet {
+    margin-right: 14px;
+    font-weight: bold;
+}
+
+.butoni-shporte {
+    border: none;
+    cursor: pointer;
+    padding: 10px 14px;
+    color: white;
+    background: #17191d;
+    font-weight: bold;
+}
+
+/* Rrethi i vogel me numer (favoritet dhe shporta) */
+.favoritet span,
+.butoni-shporte span {
+    display: inline-block;
+    min-width: 20px;
+    height: 20px;
+    line-height: 20px;
+    margin-left: 4px;
+    padding: 0 5px;
+    text-align: center;
+    color: white;
+    background: #b78338;
+    border-radius: 10px;
+    font-size: 11px;
+}
+
+/* =========================================
+   4. HERO
+   ========================================= */
+.hero {
+    padding: 160px 0;
+    text-align: center;
+    color: white;
+    background-image: url("images/koleksioni-page.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-teksti {
+    width: 720px;
+    max-width: 90%;
+    padding: 40px 30px;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.hero-pershkrim {
+    max-width: 580px;
+    margin: 0 auto 28px auto;
+    color: #eeeeee;
+    line-height: 1.8;
+}
+
+.hero .butoni-kryesor {
+    background: #b78338;
+}
+
+.hero .butoni-kryesor:hover {
+    color: #17191d;
+    background: white;
+}
+
+/* =========================================
+   5. KOLEKSIONI (kerkimi + kartat)
+   ========================================= */
+.koleksioni {
+    padding: 100px 0;
+}
+
+.seksioni-kreu {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+}
+
+.seksioni-kreu p {
+    max-width: 350px;
+    color: #666666;
+    line-height: 1.7;
+}
+
+.seksioni-kreu .titull-i-vogel {
+    color: #b78338;
+}
+
+.mjetet {
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    margin-bottom: 28px;
+    background: #f7f6f3;
+}
+
+.mjetet p {
+    margin: 0 0 0 auto;
+    color: #666666;
+    font-size: 14px;
+}
+
+.fusha {
+    display: block;
+    margin-right: 20px;
+    color: #666666;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.fusha input,
+.fusha select {
+    display: block;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border: 1px solid #dddddd;
+    background: white;
+}
+
+.fusha input {
+    width: 300px;
+}
+
+/* Tre kolona me nga nje karte */
+.produktet {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.karta {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #dddddd;
+    background: white;
+}
+
+.karta:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.karta img {
+    display: block;
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+}
+
+.karta-info {
+    padding: 20px;
+}
+
+.marka {
+    margin: 0 0 8px 0;
+    color: #666666;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.karta-info h3 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.cmimi {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.butoni-shto {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+}
+
+.favorit {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    color: #17191d;
+    background: white;
+    font-size: 22px;
+}
+
+.favorit.aktiv {
+    color: #d04c4c;
+}
+
+.bosh {
+    display: none;
+    padding: 36px;
+    text-align: center;
+    color: #666666;
+    background: #f7f6f3;
+}
+
+/* =========================================
+   6. ARTIKULLI (foto majtas, tekst djathtas)
+   ========================================= */
+.artikulli {
+    padding: 90px 0;
+    color: white;
+    background: #17191d;
+}
+
+.artikulli-grid {
+    display: flex;
+    align-items: center;
+}
+
+.artikulli-grid img {
+    width: 45%;
+    height: 450px;
+    margin-right: 5%;
+    object-fit: cover;
+}
+
+.artikulli-grid div {
+    width: 50%;
+}
+
+.artikulli-grid p {
+    color: #c4c7cd;
+    line-height: 1.8;
+}
+
+.artikulli-grid .titull-i-vogel {
+    color: #b78338;
+}
+
+.lidhja {
+    color: #e5b870;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* =========================================
+   7. KONTAKTI
+   ========================================= */
+.kontakti {
+    width: 700px;
+    max-width: 90%;
+    padding: 100px 0;
+}
+
+.kontakti input,
+.kontakti textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 14px;
+    border: 1px solid #dddddd;
+}
+
+.kontakti textarea {
+    height: 130px;
+}
+
+.pergjigja {
+    min-height: 24px;
+    color: #277641;
+    font-weight: bold;
+}
+
+/* =========================================
+   8. SHPORTA (paneli anesor)
+   ========================================= */
+.mbulesa {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 30;
+    justify-content: flex-end;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.mbulesa.hapur {
+    display: flex;
+}
+
+.shporta {
+    display: flex;
+    flex-direction: column;
+    width: 420px;
+    max-width: 100%;
+    height: 100%;
+    background: white;
+}
+
+.shporta-kreu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.shporta-kreu h2 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.mbyll {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.shporta-lista {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 24px;
+}
+
+.shporta-bosh {
+    padding: 30px 0;
+    color: #666666;
+}
+
+.artikull {
+    display: flex;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.artikull img {
+    width: 70px;
+    height: 70px;
+    margin-right: 14px;
+    object-fit: cover;
+}
+
+.artikull-info {
+    flex: 1;
+    font-size: 14px;
+}
+
+.artikull-info strong,
+.artikull-info span {
+    display: block;
+    margin: 6px 0;
+}
+
+.sasia span {
+    display: inline;
+    margin: 0 10px;
+}
+
+.sasia button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #dddddd;
+    background: white;
+    cursor: pointer;
+}
+
+.hiq {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #d04c4c;
+    font-weight: bold;
+}
+
+.shporta-fund {
+    padding: 20px 24px;
+    border-top: 1px solid #dddddd;
+    background: #f7f6f3;
+}
+
+.shporta-fund p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 14px 0;
+    font-size: 18px;
+}
+
+.shporta-fund .butoni-kryesor {
+    display: block;
+    width: 100%;
+}
+
+/* =========================================
+   9. NJOFTIMI DHE FOOTER
+   ========================================= */
+.njoftimi {
+    display: none;
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 40;
+    padding: 14px 18px;
+    color: white;
+    background: #277641;
+}
+
+.njoftimi.shfaqur {
+    display: block;
+}
+
+footer {
+    padding: 34px 0;
+    color: #cccccc;
+    background: #101114;
+}
+
+.footer-teksti {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.footer-teksti p {
+    margin: 0;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer .logo span {
+    color: #17191d;
+    background: white;
+}
+
+/* =========================================
+   10. TABLETI (deri ne 780px)
+   ========================================= */
+@media (max-width: 780px) {
+    h1 {
+        font-size: 48px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .menu-butoni {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: white;
+        border-bottom: 1px solid #dddddd;
+    }
+
+    .menu.hapur {
+        display: block;
+    }
+
+    .menu a {
+        display: block;
+        margin: 0 0 18px 0;
+    }
+
+    .produktet {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .seksioni-kreu {
+        display: block;
+    }
+
+    .mjetet {
+        flex-wrap: wrap;
+    }
+
+    .mjetet p {
+        width: 100%;
+        margin: 14px 0 0 0;
+    }
+
+    .artikulli-grid {
+        display: block;
+    }
+
+    .artikulli-grid img {
+        width: 100%;
+        height: 300px;
+        margin: 0 0 30px 0;
+    }
+
+    .artikulli-grid div {
+        width: 100%;
+    }
+
+    .footer-teksti {
+        display: block;
+    }
+
+    .footer-teksti p {
+        margin-top: 14px;
+    }
+}
+
+/* =========================================
+   11. TELEFONI (deri ne 520px)
+   ========================================= */
+@media (max-width: 520px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    .navigimi {
+        height: 66px;
+    }
+
+    .menu {
+        top: 66px;
+    }
+
+    .hero {
+        padding: 90px 0;
+    }
+
+    .produktet {
+        grid-template-columns: 1fr;
+    }
+
+    .mjetet {
+        display: block;
+    }
+
+    .fusha {
+        margin: 0 0 14px 0;
+    }
+
+    .fusha input,
+    .fusha select {
+        width: 100%;
+    }
+
+    .koleksioni,
+    .kontakti {
+        padding: 70px 0;
+    }
+}
