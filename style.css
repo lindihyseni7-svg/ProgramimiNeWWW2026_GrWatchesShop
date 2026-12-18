@@ -459,6 +459,196 @@ h2 {
 }
 
 /* =========================================
+   6b. RRETH NESH
+   ========================================= */
+.rreth-nesh {
+    padding: 100px 0;
+}
+
+.rreth-grid {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.rreth-grid img {
+    width: 50%;
+    height: 380px;
+    object-fit: cover;
+}
+
+.rreth-grid p {
+    color: #666666;
+    line-height: 1.7;
+}
+
+.vlerat {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 50px;
+}
+
+.vlera {
+    padding: 28px;
+    border: 1px solid #dddddd;
+}
+
+.vlera span {
+    color: #b78338;
+    font-weight: bold;
+}
+
+.vlera h3 {
+    margin: 12px 0 8px 0;
+}
+
+.vlera p {
+    margin: 0;
+    color: #666666;
+}
+
+.kontrolli {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 50px;
+    padding: 24px;
+    background: #f7f6f3;
+}
+
+.kontrolli img {
+    width: 40%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.kontrolli p {
+    color: #666666;
+}
+
+/* =========================================
+   6c. SHIT OREN TENDE
+   ========================================= */
+.shit-oren {
+    padding: 90px 0;
+    color: white;
+    background: #000000;
+}
+
+.shit-grid {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+.shit-grid div {
+    width: 55%;
+}
+
+.shit-grid img {
+    width: 45%;
+}
+
+.shit-grid p {
+    color: #cccccc;
+    line-height: 1.7;
+}
+
+.hapat {
+    margin: 24px 0 30px 0;
+    padding-left: 20px;
+    color: #cccccc;
+    line-height: 2;
+}
+
+.hapat strong {
+    color: white;
+}
+
+.shit-oren .butoni-kryesor {
+    color: #17191d;
+    background: white;
+}
+
+/* =========================================
+   6d. BLOG
+   ========================================= */
+.blog {
+    padding: 100px 0;
+}
+
+.blog-lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.postimi img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.postimi-info {
+    margin: 14px 0 6px 0;
+    color: #b78338;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.postimi h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.postimi p {
+    color: #666666;
+    font-size: 14px;
+}
+
+/* =========================================
+   6e. FAQ
+   ========================================= */
+.faq {
+    padding: 90px 0;
+    background: #f7f6f3;
+}
+
+.faq-grid {
+    display: flex;
+    gap: 50px;
+}
+
+.faq-grid > div:first-child {
+    width: 35%;
+}
+
+.faq-grid p {
+    color: #666666;
+}
+
+.faq-lista {
+    width: 65%;
+}
+
+.faq-lista details {
+    margin-bottom: 12px;
+    padding: 18px 20px;
+    background: white;
+    border: 1px solid #dddddd;
+}
+
+.faq-lista summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.faq-lista details p {
+    margin: 12px 0 0 0;
+}
+
+/* =========================================
    7. KONTAKTI
    ========================================= */
 .kontakti {
@@ -478,6 +668,13 @@ h2 {
 
 .kontakti textarea {
     height: 130px;
+}
+
+.kontakti-foto {
+    width: 100%;
+    height: 220px;
+    margin-bottom: 30px;
+    object-fit: cover;
 }
 
 .pergjigja {
@@ -633,6 +830,42 @@ footer {
     background: #101114;
 }
 
+.footer-kolonat {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #333333;
+}
+
+.footer-kolonat h3 {
+    margin-bottom: 14px;
+    color: white;
+    font-size: 15px;
+}
+
+.footer-kolonat a {
+    display: block;
+    margin-bottom: 10px;
+    color: #cccccc;
+    text-decoration: none;
+}
+
+.footer-kolonat a:hover {
+    color: #b78338;
+}
+
+.footer-kolonat p {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.footer-kolonat .logo {
+    display: inline-block;
+    margin-bottom: 14px;
+}
+
 .footer-teksti {
     display: flex;
     justify-content: space-between;
@@ -720,6 +953,40 @@ footer .logo span {
         width: 100%;
     }
 
+    .rreth-grid,
+    .shit-grid,
+    .faq-grid,
+    .kontrolli {
+        display: block;
+    }
+
+    .rreth-grid img,
+    .shit-grid div,
+    .shit-grid img,
+    .faq-grid > div:first-child,
+    .faq-lista,
+    .kontrolli img {
+        width: 100%;
+    }
+
+    .rreth-grid img,
+    .kontrolli img {
+        margin-bottom: 24px;
+    }
+
+    .shit-grid img {
+        margin-top: 30px;
+    }
+
+    .vlerat {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-lista,
+    .footer-kolonat {
+        grid-template-columns: 1fr 1fr;
+    }
+
     .footer-teksti {
         display: block;
     }
@@ -749,7 +1016,9 @@ footer .logo span {
         padding: 90px 0;
     }
 
-    .produktet {
+    .produktet,
+    .blog-lista,
+    .footer-kolonat {
         grid-template-columns: 1fr;
     }
 

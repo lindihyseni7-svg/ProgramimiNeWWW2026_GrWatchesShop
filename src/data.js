@@ -29,7 +29,7 @@ export const oret = [
   {
     id: 3,
     marka: "Seiko",
-    emri: "Sport Automatic",
+    emri: "5 Sports Black",
     kategoria: "Sportive",
     cmimi: 520,
     foto: seikoFoto,
@@ -47,7 +47,7 @@ export const oret = [
   {
     id: 5,
     marka: "Audemars Piguet",
-    emri: "Royal Oak",
+    emri: "Royal Oak Tourbillon",
     kategoria: "Luksoze",
     cmimi: 28000,
     foto: audemarsFoto,
