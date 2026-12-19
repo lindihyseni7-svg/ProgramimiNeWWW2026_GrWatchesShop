@@ -30,7 +30,6 @@ Projekti është plotësisht **front-end**: nuk ka server dhe nuk ka databazë. 
 13. [Testimi](#testimi)
 14. [Kufizimet dhe përmirësimet e ardhshme](#kufizimet-dhe-përmirësimet-e-ardhshme)
 15. [Burimet](#burimet)
-16. [Reflektimi](#reflektimi)
 
 ---
 
