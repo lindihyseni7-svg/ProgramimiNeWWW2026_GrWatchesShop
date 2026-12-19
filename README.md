@@ -504,7 +504,3 @@ Projekti u testua me dorë dhe me një skript automatik që klikon nëpër faqe 
 - **UI/UX:** [10 Usability Heuristics (Nielsen Norman Group)](https://www.nngroup.com/articles/ten-usability-heuristics/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
 ---
-
-## Reflektimi
-
-(Plotësohet nga anëtarët e grupit: çfarë mësuam, çka ishte më e vështirë dhe çka do të bënim ndryshe.)
