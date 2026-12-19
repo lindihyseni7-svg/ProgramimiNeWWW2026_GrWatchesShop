@@ -31,7 +31,6 @@ Projekti është plotësisht **front-end**: nuk ka server dhe nuk ka databazë. 
 14. [Kufizimet dhe përmirësimet e ardhshme](#kufizimet-dhe-përmirësimet-e-ardhshme)
 15. [Burimet](#burimet)
 16. [Reflektimi](#reflektimi)
-17. [Deklarimi i AI dhe burimeve](#deklarimi-i-ai-dhe-burimeve)
 
 ---
 
@@ -501,6 +500,7 @@ Projekti u testua me dorë dhe me një skript automatik që klikon nëpër faqe 
 - **Fotot:** një pjesë e fotove të orëve janë lokale (`public/images`), kurse të tjerat janë nga [Unsplash](https://unsplash.com) dhe përdoren sipas [licencës së Unsplash](https://unsplash.com/license). Të drejtat u takojnë fotografëve të tyre.
 - **Fontet:** [Google Fonts](https://fonts.google.com) (Playfair Display, Manrope).
 - **Dokumentacioni:** [MDN Web Docs](https://developer.mozilla.org), [react.dev](https://react.dev), [vite.dev](https://vite.dev).
+- **Vegla:** [Node.js](https://nodejs.org) dhe npm, [Vite](https://vite.dev), Visual Studio Code, Google Chrome DevTools (për testimin e pamjes në telefon dhe kontrollin e gabimeve).
 - **UI/UX:** [10 Usability Heuristics (Nielsen Norman Group)](https://www.nngroup.com/articles/ten-usability-heuristics/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
 ---
@@ -508,7 +508,3 @@ Projekti u testua me dorë dhe me një skript automatik që klikon nëpër faqe 
 ## Reflektimi
 
 (Plotësohet nga anëtarët e grupit: çfarë mësuam, çka ishte më e vështirë dhe çka do të bënim ndryshe.)
-
-## Deklarimi i AI dhe burimeve
-
-(Plotësohet nga anëtarët e grupit: cilat burime dhe vegla AI janë përdorur dhe për çfarë.)
