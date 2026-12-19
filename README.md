@@ -1,7 +1,10 @@
 # Watches Shop · Prishtinë
 
-Dyqan online për orë dore, ndërtuar si projekt akademik për lëndën e programimit në web.
-Projekti është plotësisht **front-end**: nuk ka server dhe nuk ka databazë. Të dhënat e orëve janë në një skedar JavaScript (`js/data.js`), kurse shporta ruhet në `localStorage` të shfletuesit.
+Dyqan online për orë dore: 44 orë nga 26 marka botërore, me kërkim, filtra, faqe detajesh për çdo orë, shportë dhe porosi me dërgesë në gjithë Kosovën.
+
+[![Shiko aplikacionin live](https://img.shields.io/badge/Shiko_aplikacionin-LIVE-b08d57?style=for-the-badge)](https://watches-frontend-ten.vercel.app/)
+
+**Aplikacioni live:** [watches-frontend-ten.vercel.app](https://watches-frontend-ten.vercel.app/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -15,39 +18,28 @@ Projekti është plotësisht **front-end**: nuk ka server dhe nuk ka databazë. 
 
 ## Përmbajtja
 
-1. [Ekipi](#ekipi)
-2. [Çfarë është projekti](#çfarë-është-projekti)
-3. [Çfarë mund të bëjë përdoruesi](#çfarë-mund-të-bëjë-përdoruesi)
-4. [Teknologjitë](#teknologjitë)
-5. [Si niset projekti](#si-niset-projekti)
-6. [Arkitektura](#arkitektura)
-7. [Struktura e skedarëve](#struktura-e-skedarëve)
-8. [Të dhënat](#të-dhënat)
-9. [Logjika kryesore](#logjika-kryesore)
-10. [DOM dhe React: ku dhe pse](#dom-dhe-react-ku-dhe-pse)
-11. [Dizajni](#dizajni)
-12. [Analiza UI/UX](#analiza-uiux)
-13. [Testimi](#testimi)
-14. [Kufizimet dhe përmirësimet e ardhshme](#kufizimet-dhe-përmirësimet-e-ardhshme)
-15. [Burimet](#burimet)
+1. [Rreth aplikacionit](#rreth-aplikacionit)
+2. [Veçoritë](#veçoritë)
+3. [Teknologjitë](#teknologjitë)
+4. [Instalimi dhe nisja lokale](#instalimi-dhe-nisja-lokale)
+5. [Arkitektura](#arkitektura)
+6. [Struktura e skedarëve](#struktura-e-skedarëve)
+7. [Të dhënat](#të-dhënat)
+8. [Logjika kryesore](#logjika-kryesore)
+9. [DOM dhe React](#dom-dhe-react)
+10. [Dizajni](#dizajni)
+11. [UI/UX dhe aksesueshmëria](#uiux-dhe-aksesueshmëria)
+12. [Versionet e ardhshme](#versionet-e-ardhshme)
+13. [Burimet](#burimet)
+14. [Ekipi](#ekipi)
 
 ---
 
-## Ekipi
-
-| Anëtari | Roli |
-| --- | --- |
-| Arlind Hyseni | (plotësohet) |
-| Enis Kraja | (plotësohet) |
-| Nart Grapci | (plotësohet) |
-
----
-
-## Çfarë është projekti
+## Rreth aplikacionit
 
 Watches Shop është një dyqan online me **44 orë** nga **26 marka** (Rolex, Omega, Audemars Piguet, Seiko, Tissot, Apple etj.), të ndara në katër kategori: **Luksoze** (10), **Sportive** (9), **Klasike** (16) dhe **Smart** (9). 15 nga orët janë **të reja**.
 
-Projekti ka tri faqe HTML:
+Aplikacioni ka tri faqe:
 
 | Faqja | Qëllimi |
 | --- | --- |
@@ -55,11 +47,11 @@ Projekti ka tri faqe HTML:
 | `ora.html?id=…` | Detajet e një ore: galeria, çmimi, stoku, specifikimet, dërgesa, orë të ngjashme |
 | `porosia.html` | Shporta dhe porosia: artikujt, totali, forma e dërgesës dhe konfirmimi |
 
-Qëllimi ishte të përdorim në një projekt real atë që kemi mësuar: **HTML semantik**, **CSS** (Flexbox, Grid, media queries, transition), **JavaScript me DOM** dhe **bazat e React-it**. Kodi është mbajtur qëllimisht i thjeshtë: vetëm veçoritë kryesore të një dyqani, pa gjëra që e rëndojnë kodin pa i shtuar vlerë projektit.
+Aplikacioni është plotësisht **front-end**: të dhënat e orëve janë në `js/data.js`, kurse shporta ruhet në `localStorage` të shfletuesit, kështu që mbetet edhe pas rifreskimit të faqes.
 
 ---
 
-## Çfarë mund të bëjë përdoruesi
+## Veçoritë
 
 ### 1. Të gjejë orën në koleksion
 
@@ -121,7 +113,7 @@ Nëse ora nuk është në stok, butoni i shportës fshihet dhe shfaqet linku **"
 
 ---
 
-## Si niset projekti
+## Instalimi dhe nisja lokale
 
 Duhet të keni të instaluar **Node.js 20.19+** ose **22.12+**.
 
@@ -144,7 +136,7 @@ Pastaj hapet adresa që tregon Vite, zakonisht **http://127.0.0.1:5173**.
 
 ## Arkitektura
 
-Projekti ka tri shtresa të thjeshta: **të dhënat**, **funksionet e përbashkëta** dhe **kodin e çdo faqeje**.
+Aplikacioni ka tri shtresa të thjeshta: **të dhënat**, **funksionet e përbashkëta** dhe **kodin e çdo faqeje**.
 
 ```mermaid
 flowchart TB
@@ -243,16 +235,6 @@ WatchesShop/
 | `ora.html` | baza, karta, ora, responsive |
 | `porosia.html` | baza, shporta, responsive |
 
-**Madhësia e kodit:**
-
-| Pjesa | Rreshta |
-| --- | --- |
-| JavaScript (pa të dhënat) | ~550 |
-| Të dhënat (`data.js`) | ~550 |
-| React | ~135 |
-| CSS (6 skedarë) | ~2,100 |
-| HTML (3 faqe) | ~870 |
-
 ---
 
 ## Të dhënat
@@ -348,7 +330,7 @@ shtoNeShporte(id)
 
 ---
 
-## DOM dhe React: ku dhe pse
+## DOM dhe React
 
 ### JavaScript me DOM
 
@@ -371,7 +353,7 @@ shtoNeShporte(id)
 
 Konceptet e React-it që përdoren: **JSX**, **komponente funksionale**, **props**, **useState**, **"lifting state up"** (state-i është te `App` dhe `FilterBar` e ndryshon me funksionin që merr si props), **`map()` me `key`** dhe **renditje me kusht** (`? :`).
 
-**Pse vetëm dy seksione?** Pjesa më e madhe e faqes punon me DOM, sepse ashtu e kemi mësuar dhe kodi ndiqet më lehtë. React-in e përdorëm aty ku tregon avantazhin e vet: lista rivizatohet vetë sa herë ndryshon state-i, pa e zbrazur dhe mbushur me dorë.
+**Pse React vetëm në dy seksione?** Pjesa më e madhe e faqes është statike ose punon me DOM, gjë që e mban aplikacionin të lehtë dhe të shpejtë. React përdoret aty ku ka përfitim të qartë: lista rivizatohet vetë sa herë ndryshon state-i.
 
 ---
 
@@ -406,11 +388,11 @@ Ngjyrat janë shkruar drejtpërdrejt në CSS, pa variabla.
 
 ---
 
-## Analiza UI/UX
+## UI/UX dhe aksesueshmëria
 
-Projekti u kontrollua sipas parimeve të njohura të përdorshmërisë (heuristikat e Nielsen-it) dhe rregullave bazë të aksesueshmërisë (WCAG).
+Ndërfaqja është ndërtuar sipas parimeve të njohura të përdorshmërisë (heuristikat e Nielsen-it) dhe rregullave bazë të aksesueshmërisë (WCAG).
 
-| Parimi | Si plotësohet në projekt |
+| Parimi | Si zbatohet |
 | --- | --- |
 | **Hierarkia vizuale** | Një titull i madh për çdo seksion, një buton kryesor (i zi ose i artë) për veprimin më të rëndësishëm, çmimi me shkronja të trasha. |
 | **Konsistenca** | E njëjta kartë, i njëjti header, footer dhe butona në të tri faqet. Të njëjtat ngjyra dhe fonte kudo. |
@@ -443,53 +425,14 @@ Projekti u kontrollua sipas parimeve të njohura të përdorshmërisë (heuristi
 | ≤ 860px | Menyja hapet me ☰, filtrat dhe kartat në 2 kolona, faqja e orës në një kolonë |
 | ≤ 560px | Një kolonë, foto dhe tekste më të vogla |
 
-### Çka mund të përmirësohet
-
-- Kur filtrat nuk gjejnë asnjë orë, shfaqet vetëm "0 orë u gjetën". Një mesazh me buton "Pastro filtrat" do ishte më i qartë.
-- Fotot nga Unsplash ngarkohen nga interneti, prandaj pa internet shfaqet foto rezervë.
-- Faqja nuk është testuar me lexues ekrani (screen reader).
-
 ---
 
-## Testimi
+## Versionet e ardhshme
 
-Projekti u testua me dorë dhe me një skript automatik që klikon nëpër faqe (Chrome pa ekran).
+Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk zvogëlohet pas blerjes. Hapat e planifikuar:
 
-| # | Skenari | Pritet | Rezultati |
-| --- | --- | --- | --- |
-| 1 | Hapja e ballinës | 12 karta, "44 orë u gjetën", React tregon 15 të reja | ✅ |
-| 2 | "Shfaq më shumë" | 24 karta | ✅ |
-| 3 | Kërkimi "rolex" | 9 orë | ✅ |
-| 4 | Sportive + deri në €500 | 5 orë | ✅ |
-| 5 | Sportive + deri në €500 + vetëm të rejat | 2 orë | ✅ |
-| 6 | `index.html?te-reja=1` | 15 orë | ✅ |
-| 7 | "+ Shportë" në koleksion | Numri 1, njoftim | ✅ |
-| 8 | React: kategoria Smart | 4 orë të reja | ✅ |
-| 9 | Shto dy herë orën që ka 1 copë | Njoftim "Kemi vetëm 1 copë", sasia mbetet 1 | ✅ |
-| 10 | Galeria: klik te foto e vogël | Foto e madhe ndryshon | ✅ |
-| 11 | Ora pa stok (`?id=40`) | Butoni fshihet, shfaqet "Na pyet" | ✅ |
-| 12 | `ora.html?id=99` | "Ora nuk u gjet" | ✅ |
-| 13 | Shporta: + / Hiq | + nuk e kalon stokun, Hiq e heq rreshtin, totali ndryshon | ✅ |
-| 14 | Porosi me formë bosh | 5 gabime | ✅ |
-| 15 | Porosi valide | Numri WS-…, shporta 0 | ✅ |
-| 16 | Rifreskimi i faqes | Shporta mbetet | ✅ |
-| 17 | Pamja në 1440px, 900px dhe 390px | Faqet shfaqen njësoj si para ndarjes së CSS-së | ✅ |
-| 18 | `npm run build` | Ndërtohet pa gabime | ✅ |
-
----
-
-## Kufizimet dhe përmirësimet e ardhshme
-
-**Kufizimet** (sepse projekti është vetëm front-end):
-
-- Porositë nuk ruhen askund: pas konfirmimit shfaqet vetëm numri i porosisë.
-- Stoku nuk zvogëlohet pas blerjes, sepse `data.js` nuk ndryshohet nga shfletuesi.
-- Nuk ka llogari përdoruesi dhe as pagesë reale.
-
-**Hapat e ardhshëm:**
-
-- Back-end (p.sh. PHP ose Node + MySQL) për orët, porositë dhe stokun.
-- Hyrje/regjistrim i përdoruesve dhe panel administrimi.
+- Back-end me databazë për orët, porositë dhe stokun.
+- Llogari përdoruesi dhe panel administrimi.
 - Pagesë online dhe email konfirmimi.
 
 ---
@@ -499,7 +442,13 @@ Projekti u testua me dorë dhe me një skript automatik që klikon nëpër faqe 
 - **Fotot:** një pjesë e fotove të orëve janë lokale (`public/images`), kurse të tjerat janë nga [Unsplash](https://unsplash.com) dhe përdoren sipas [licencës së Unsplash](https://unsplash.com/license). Të drejtat u takojnë fotografëve të tyre.
 - **Fontet:** [Google Fonts](https://fonts.google.com) (Playfair Display, Manrope).
 - **Dokumentacioni:** [MDN Web Docs](https://developer.mozilla.org), [react.dev](https://react.dev), [vite.dev](https://vite.dev).
-- **Vegla:** [Node.js](https://nodejs.org) dhe npm, [Vite](https://vite.dev), Visual Studio Code, Google Chrome DevTools (për testimin e pamjes në telefon dhe kontrollin e gabimeve).
+- **Vegla:** [Node.js](https://nodejs.org) dhe npm, [Vite](https://vite.dev).
 - **UI/UX:** [10 Usability Heuristics (Nielsen Norman Group)](https://www.nngroup.com/articles/ten-usability-heuristics/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
 
 ---
+
+## Ekipi
+
+- Arlind Hyseni
+- Enis Kraja
+- Nart Grapci

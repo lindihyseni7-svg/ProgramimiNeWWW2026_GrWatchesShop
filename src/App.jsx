@@ -19,7 +19,7 @@ export default function App() {
   return (
     <div>
       {/* SEKSIONI: TE REJAT */}
-      <section className="te-rejat kontejner seksion" id="terejat">
+      <section className="te-rejat kontejner seksion">
         <div className="seksioni-kreu qender">
           <p className="titull-i-vogel">Te rejat</p>
           <h2>Sapo arriten</h2>

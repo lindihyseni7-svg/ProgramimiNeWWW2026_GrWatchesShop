@@ -11,8 +11,11 @@
     box-sizing: border-box;
 }
 
+/* Kur klikohet nje link si #koleksioni, faqja leviz e bute
+   dhe ndalet 80px me poshte, qe header-i te mos e mbuloje titullin */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
 body {
