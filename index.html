@@ -3,34 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Watches Shop | Ora premium</title>
+    <title>Watches Shop | Ora premium ne Prishtine</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- SHIRITI LART -->
+    <div class="shiriti-lart">
+        <p>Transport falas per porosi mbi €300 · Kthim brenda 14 diteve · Garanci 2 vjet</p>
+    </div>
+
     <!-- KREU: logo, menu, favoritet dhe shporta -->
     <header class="kreu">
         <div class="kontejner navigimi">
-            <a class="logo" href="#home"><span>W</span> WATCHES</a>
-
-            <button class="menu-butoni" id="menuButoni">Menu</button>
+            <a class="logo" href="index.html"><span>W</span> WATCHES <small>PRISHTINA</small></a>
 
             <nav class="menu" id="menu">
-                <a href="#home">Ballina</a>
-                <a href="#koleksioni">Koleksioni</a>
-                <a href="#terejat">Te rejat</a>
-                <a href="#rrethnesh">Rreth nesh</a>
-                <a href="#blog">Blog</a>
-                <a href="#faq">FAQ</a>
-                <a href="#kontakt">Kontakt</a>
+                <a href="index.html#home">Ballina</a>
+                <a href="index.html#koleksioni">Koleksioni</a>
+                <a href="index.html#terejat">Te rejat</a>
+                <a href="index.html#rrethnesh">Rreth nesh</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="index.html#kontakt">Kontakt</a>
             </nav>
 
             <div class="veprimet">
-                <span class="favoritet">♥ <span id="numriFavoriteve">0</span></span>
-                <button class="butoni-shporte" id="butoniShporte">Shporta <span id="numriShportes">0</span></button>
+                <a class="ikona-header" id="lidhjaFavoriteve" href="index.html?favoritet=1#koleksioni" title="Te preferuarat">
+                    ♡ <span class="numri" id="numriFavoriteve">0</span>
+                </a>
+                <button class="butoni-shporte" id="butoniShporte">
+                    Shporta <span class="numri" id="numriShportes">0</span>
+                </button>
+                <button class="menu-butoni" id="menuButoni" aria-label="Menuja">☰</button>
             </div>
         </div>
     </header>
@@ -39,220 +47,183 @@
 
         <!-- HERO -->
         <section class="hero" id="home">
-            <div class="kontejner hero-teksti">
-                <p class="titull-i-vogel">Koleksioni 2026</p>
-                <h1>Koha jote. Stili yt.</h1>
-                <p class="hero-pershkrim">Zgjidh nje ore qe perputhet me ritmin tend, nga modelet klasike deri te dizajnet moderne.</p>
-                <a class="butoni-kryesor" href="#koleksioni">Shiko oret</a>
+            <div class="kontejner">
+                <div class="hero-teksti">
+                    <p class="titull-i-vogel">Koleksioni 2026</p>
+                    <h1>Koha jote.<br>Stili yt.</h1>
+                    <p class="hero-pershkrim">44 ora nga markat me te njohura boterore, te kontrolluara nje nga nje dhe te gatshme per dergese ne gjithe Kosoven.</p>
+                    <div class="hero-butonat">
+                        <a class="butoni-kryesor butoni-ari" href="#koleksioni">Shiko koleksionin</a>
+                        <a class="butoni-dyte" href="#terejat">Te rejat</a>
+                    </div>
+                    <div class="hero-numrat">
+                        <p><strong>44</strong> ora ne stok</p>
+                        <p><strong>20+</strong> marka</p>
+                        <p><strong>4.8★</strong> vleresimi</p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- KOLEKSIONI -->
-        <section class="koleksioni kontejner" id="koleksioni">
-            <div class="seksioni-kreu">
-                <div>
+        <!-- MARKAT: shirit qe leviz -->
+        <section class="markat">
+            <div class="markat-shiriti">
+                <span>ROLEX</span><span>OMEGA</span><span>AUDEMARS PIGUET</span><span>SEIKO</span>
+                <span>LONGINES</span><span>BULOVA</span><span>GUCCI</span><span>TISSOT</span>
+                <span>APPLE</span><span>DIESEL</span>
+                <span>ROLEX</span><span>OMEGA</span><span>AUDEMARS PIGUET</span><span>SEIKO</span>
+                <span>LONGINES</span><span>BULOVA</span><span>GUCCI</span><span>TISSOT</span>
+                <span>APPLE</span><span>DIESEL</span>
+            </div>
+        </section>
+
+        <!-- KATEGORITE -->
+        <section class="kontejner seksion">
+            <div class="seksioni-kreu qender">
+                <p class="titull-i-vogel">Kategorite</p>
+                <h2>Zgjidh stilin tend</h2>
+            </div>
+
+            <div class="kategorite-balline">
+                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Luksoze">
+                    <img src="images/o1.jpg" alt="Rolex Day-Date">
+                    <div>
+                        <h3>Luksoze</h3>
+                        <p><span data-numri="Luksoze">0</span> ora</p>
+                    </div>
+                </a>
+                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Sportive">
+                    <img src="images/emporio-armani-diver-card.jpg" alt="Ore sportive diver">
+                    <div>
+                        <h3>Sportive</h3>
+                        <p><span data-numri="Sportive">0</span> ora</p>
+                    </div>
+                </a>
+                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Klasike">
+                    <img src="images/bulova-rectangular-card.jpg" alt="Ore klasike me lekure">
+                    <div>
+                        <h3>Klasike</h3>
+                        <p><span data-numri="Klasike">0</span> ora</p>
+                    </div>
+                </a>
+                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Smart">
+                    <img src="images/smart-watch-card.jpg" alt="Smartwatch">
+                    <div>
+                        <h3>Smart</h3>
+                        <p><span data-numri="Smart">0</span> ora</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- KOLEKSIONI: kartat krijohen me JavaScript nga src/data.js -->
+        <section class="koleksioni" id="koleksioni">
+            <div class="kontejner">
+                <div class="seksioni-kreu qender">
                     <p class="titull-i-vogel">Katalogu</p>
                     <h2>Gjej oren tende</h2>
+                    <p>Kerko, filtro sipas markes, cmimit ose kategorise dhe kliko nje ore per te pare detajet.</p>
                 </div>
-                <p>Kerko sipas emrit ose zgjidh marken, pastaj shto oret ne shporte.</p>
+
+                <!-- Ne telefon filtrat hapen me kete buton -->
+                <button class="butoni-filtrave" id="butoniFiltrave" type="button">☰ Filtrat dhe renditja</button>
+
+                <div class="filtrat" id="filtrat">
+                    <label class="fusha fusha-kerkimi">
+                        Kerko
+                        <input id="kerkimi" type="text" placeholder="Rolex, Seiko, lekure...">
+                    </label>
+
+                    <label class="fusha">
+                        Marka
+                        <select id="zgjedhjaMarkes">
+                            <option value="">Te gjitha</option>
+                        </select>
+                    </label>
+
+                    <label class="fusha">
+                        Kategoria
+                        <select id="zgjedhjaKategorise">
+                            <option value="">Te gjitha</option>
+                        </select>
+                    </label>
+
+                    <label class="fusha">
+                        Per
+                        <select id="zgjedhjaGjinise">
+                            <option value="">Te gjithe</option>
+                        </select>
+                    </label>
+
+                    <label class="fusha">
+                        Mekanizmi
+                        <select id="zgjedhjaMekanizmit">
+                            <option value="">Te gjithe</option>
+                        </select>
+                    </label>
+
+                    <label class="fusha">
+                        Cmimi
+                        <select id="zgjedhjaCmimit">
+                            <option value="">Cdo cmim</option>
+                            <option value="0-200">Deri ne €200</option>
+                            <option value="200-500">€200 - €500</option>
+                            <option value="500-2000">€500 - €2,000</option>
+                            <option value="2000-10000">€2,000 - €10,000</option>
+                            <option value="10000-1000000">Mbi €10,000</option>
+                        </select>
+                    </label>
+
+                    <label class="fusha">
+                        Rendit sipas
+                        <select id="renditja">
+                            <option value="">Te rekomanduarat</option>
+                            <option value="cmimi-rrites">Cmimi: nga me i liri</option>
+                            <option value="cmimi-zbrites">Cmimi: nga me i shtrenjti</option>
+                            <option value="emri">Emri: A - Z</option>
+                            <option value="vleresimi">Vleresimi me i larte</option>
+                            <option value="zbritja">Zbritja me e madhe</option>
+                        </select>
+                    </label>
+
+                    <div class="filtrat-poshte">
+                        <label class="kutia"><input id="vetemZbritje" type="checkbox"> Me zbritje</label>
+                        <label class="kutia"><input id="vetemStok" type="checkbox"> Ne stok</label>
+                        <label class="kutia"><input id="vetemFavorite" type="checkbox"> Te preferuarat ♥</label>
+                        <button class="butoni-pastro" id="butoniPastro" type="button">Pastro filtrat</button>
+                    </div>
+                </div>
+
+                <p class="teksti-rezultatit" id="tekstiRezultatit"></p>
+
+                <div class="produktet" id="listaProdukteve"></div>
+
+                <p class="bosh" id="mesazhiBosh">Nuk u gjet asnje ore. Provo te ndryshosh filtrat.</p>
+
+                <div class="me-shume">
+                    <button class="butoni-kryesor" id="butoniMeShume" type="button">Shfaq me shume</button>
+                </div>
             </div>
+        </section>
 
-            <div class="mjetet">
-                <label class="fusha">
-                    Kerko
-                    <input id="kerkimi" type="text" placeholder="Rolex, Seiko, Diesel...">
-                </label>
-
-                <label class="fusha">
-                    Marka
-                    <select id="zgjedhjaMarkes">
-                        <option value="">Te gjitha</option>
-                        <option value="Rolex">Rolex</option>
-                        <option value="Diesel">Diesel</option>
-                        <option value="Seiko">Seiko</option>
-                        <option value="Alpina">Alpina</option>
-                        <option value="Emporio Armani">Emporio Armani</option>
-                        <option value="Gucci">Gucci</option>
-                        <option value="Philipp Plein">Philipp Plein</option>
-                        <option value="Audemars Piguet">Audemars Piguet</option>
-                        <option value="Jacob &amp; Co">Jacob &amp; Co</option>
-                        <option value="Bulova">Bulova</option>
-                    </select>
-                </label>
-
-                <p id="tekstiRezultatit">15 produkte u gjeten</p>
-            </div>
-
-            <div class="produktet">
-
-                <article class="karta" data-marka="Seiko" data-cmimi="1700">
-                    <button class="favorit">♡</button>
-                    <img src="images/o0.jpg" alt="Seiko King Seiko Automatic">
-                    <div class="karta-info">
-                        <p class="marka">Seiko</p>
-                        <h3>King Seiko Automatic</h3>
-                        <p class="cmimi">€1,700</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Rolex" data-cmimi="45000">
-                    <button class="favorit">♡</button>
-                    <img src="images/o1.jpg" alt="Rolex Day-Date Turquoise">
-                    <div class="karta-info">
-                        <p class="marka">Rolex</p>
-                        <h3>Day-Date Turquoise</h3>
-                        <p class="cmimi">€45,000</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Jacob &amp; Co" data-cmimi="250000">
-                    <button class="favorit">♡</button>
-                    <img src="images/o2.jpg" alt="Jacob &amp; Co Bugatti Chiron">
-                    <div class="karta-info">
-                        <p class="marka">Jacob &amp; Co</p>
-                        <h3>Bugatti Chiron</h3>
-                        <p class="cmimi">€250,000</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Audemars Piguet" data-cmimi="28000">
-                    <button class="favorit">♡</button>
-                    <img src="images/o6.jpg" alt="Audemars Piguet Royal Oak Tourbillon">
-                    <div class="karta-info">
-                        <p class="marka">Audemars Piguet</p>
-                        <h3>Royal Oak Tourbillon</h3>
-                        <p class="cmimi">€28,000</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Diesel" data-cmimi="220">
-                    <button class="favorit">♡</button>
-                    <img src="images/diesel-red-card.jpg" alt="Diesel Red Chronograph">
-                    <div class="karta-info">
-                        <p class="marka">Diesel</p>
-                        <h3>Red Chronograph</h3>
-                        <p class="cmimi">€220</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Diesel" data-cmimi="230">
-                    <button class="favorit">♡</button>
-                    <img src="images/diesel-blue-card.webp" alt="Diesel Blue Chronograph">
-                    <div class="karta-info">
-                        <p class="marka">Diesel</p>
-                        <h3>Blue Chronograph</h3>
-                        <p class="cmimi">€230</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Seiko" data-cmimi="480">
-                    <button class="favorit">♡</button>
-                    <img src="images/seiko-black-card.webp" alt="Seiko Black Automatic">
-                    <div class="karta-info">
-                        <p class="marka">Seiko</p>
-                        <h3>Black Automatic</h3>
-                        <p class="cmimi">€480</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Alpina" data-cmimi="650">
-                    <button class="favorit">♡</button>
-                    <img src="images/alpina-pink-card.webp" alt="Alpina Pink">
-                    <div class="karta-info">
-                        <p class="marka">Alpina</p>
-                        <h3>Pink Edition</h3>
-                        <p class="cmimi">€650</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Emporio Armani" data-cmimi="310">
-                    <button class="favorit">♡</button>
-                    <img src="images/emporio-armani-diver-card.jpg" alt="Emporio Armani Diver">
-                    <div class="karta-info">
-                        <p class="marka">Emporio Armani</p>
-                        <h3>Diver</h3>
-                        <p class="cmimi">€310</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Gucci" data-cmimi="1200">
-                    <button class="favorit">♡</button>
-                    <img src="images/gucci-blue-card.jpg" alt="Gucci Blue">
-                    <div class="karta-info">
-                        <p class="marka">Gucci</p>
-                        <h3>Blue Dial</h3>
-                        <p class="cmimi">€1,200</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Philipp Plein" data-cmimi="450">
-                    <button class="favorit">♡</button>
-                    <img src="images/philipp-plein-black-card.webp" alt="Philipp Plein Black">
-                    <div class="karta-info">
-                        <p class="marka">Philipp Plein</p>
-                        <h3>Black Edition</h3>
-                        <p class="cmimi">€450</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Philipp Plein" data-cmimi="480">
-                    <button class="favorit">♡</button>
-                    <img src="images/philipp-plein-red-card.jpg" alt="Philipp Plein Red">
-                    <div class="karta-info">
-                        <p class="marka">Philipp Plein</p>
-                        <h3>Red Edition</h3>
-                        <p class="cmimi">€480</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Rolex" data-cmimi="9800">
-                    <button class="favorit">♡</button>
-                    <img src="images/o34.jpg" alt="Rolex Submariner Date">
-                    <div class="karta-info">
-                        <p class="marka">Rolex</p>
-                        <h3>Submariner Date</h3>
-                        <p class="cmimi">€9,800</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Bulova" data-cmimi="420">
-                    <button class="favorit">♡</button>
-                    <img src="images/bulova-chronograph-card.jpg" alt="Bulova Chronograph Blue">
-                    <div class="karta-info">
-                        <p class="marka">Bulova</p>
-                        <h3>Chronograph Blue</h3>
-                        <p class="cmimi">€420</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-                <article class="karta" data-marka="Bulova" data-cmimi="560">
-                    <button class="favorit">♡</button>
-                    <img src="images/bulova-rectangular-card.jpg" alt="Bulova Rectangular Automatic">
-                    <div class="karta-info">
-                        <p class="marka">Bulova</p>
-                        <h3>Rectangular Automatic</h3>
-                        <p class="cmimi">€560</p>
-                        <button class="butoni-shto">Shto ne shporte</button>
-                    </div>
-                </article>
-
-            </div>
-
-            <p class="bosh" id="mesazhiBosh">Nuk u gjet asnje produkt.</p>
+        <!-- OFERTAT: dy banera -->
+        <section class="kontejner seksion ofertat">
+            <a class="oferta oferta-erret" href="#koleksioni" data-kategoria="Luksoze">
+                <div>
+                    <p class="titull-i-vogel">Koleksioni luksoz</p>
+                    <h3>Rolex, Omega dhe Audemars Piguet</h3>
+                    <span class="lidhja">Shiko oret luksoze →</span>
+                </div>
+                <img src="images/o6.jpg" alt="Audemars Piguet Royal Oak">
+            </a>
+            <a class="oferta oferta-ari" href="#koleksioni" data-kategoria="Smart">
+                <div>
+                    <p class="titull-i-vogel">Oferta e javes</p>
+                    <h3>Smartwatch deri ne -20%</h3>
+                    <span class="lidhja">Shiko smartwatch →</span>
+                </div>
+                <img src="images/wcard5.webp" alt="Smartwatch i forte">
+            </a>
         </section>
 
         <!-- PJESA ME REACT: "Te rejat" dhe "Kujdesi per oren" (kodi eshte ne folderin src) -->
@@ -263,11 +234,16 @@
             <div class="kontejner artikulli-grid">
                 <img src="images/artikulli-2.jpg" alt="Ora ne dore">
                 <div>
-                    <p class="titull-i-vogel">Artikulli</p>
+                    <p class="titull-i-vogel">Udhezues</p>
                     <h2>Si ta zgjedhesh oren e duhur?</h2>
                     <p>Ora nuk tregon vetem kohen. Ajo tregon edhe stilin tend. Para se te blesh, mendo se kur do ta perdoresh: per pune, per sport apo per raste speciale.</p>
                     <p>Oret automatike duken elegante dhe punojne pa bateri, ndersa oret dixhitale jane praktike dhe me te lira. Zgjidh gjithmone nje madhesi qe te rri mire ne dore.</p>
-                    <a class="lidhja" href="#kontakt">Na kontakto per keshille</a>
+                    <ul class="lista-kontrolli">
+                        <li>Dore e holle: kase 34 - 39 mm</li>
+                        <li>Dore mesatare: kase 40 - 42 mm</li>
+                        <li>Dore e trashe: kase 43 mm e lart</li>
+                    </ul>
+                    <a class="lidhja" href="#kontakt">Na kontakto per keshille →</a>
                 </div>
             </div>
         </section>
@@ -281,6 +257,11 @@
                     <h2>Ora e duhur behet pjese e historise tende.</h2>
                     <p>Watches Shop lindi nga nje ide e thjeshte: blerja e nje ore duhet te jete po aq e kujdesshme sa vete mekanizmi i saj.</p>
                     <p>Ne zgjedhim ore per dizajnin, materialet dhe menyren si ndihen ne dore, nga modelet klasike deri te ato sportive.</p>
+                    <div class="statistikat">
+                        <p><strong>8</strong> vjet pervoje</p>
+                        <p><strong>2,500+</strong> kliente</p>
+                        <p><strong>14</strong> dite kthim</p>
+                    </div>
                 </div>
             </div>
 
@@ -288,7 +269,7 @@
                 <div class="vlera">
                     <span>01</span>
                     <h3>Autenticitet</h3>
-                    <p>Cdo ore kontrollohet para se te dale ne shitje.</p>
+                    <p>Cdo ore kontrollohet per numrin serik dhe dokumentet para se te dale ne shitje.</p>
                 </div>
                 <div class="vlera">
                     <span>02</span>
@@ -298,7 +279,7 @@
                 <div class="vlera">
                     <span>03</span>
                     <h3>Kujdes pas blerjes</h3>
-                    <p>Jemi ne dispozicion edhe pasi ora behet e jotja.</p>
+                    <p>Servis, ndrrim baterie dhe pastrim. Jemi ketu edhe pasi ora behet e jotja.</p>
                 </div>
             </div>
 
@@ -307,6 +288,36 @@
                 <div>
                     <h3>Cdo ore kontrollohet para se te dale ne shitje.</h3>
                     <p>Shikojme numrin serik, mekanizmin dhe gjendjen e ores. Cdo porosi ka 14 dite kohe per kthim.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- KLIENTET THONE -->
+        <section class="klientet">
+            <div class="kontejner">
+                <div class="seksioni-kreu qender">
+                    <p class="titull-i-vogel">Pershtypjet</p>
+                    <h2>Cfare thone klientet</h2>
+                </div>
+                <div class="klientet-lista">
+                    <div class="pershtypja">
+                        <p class="yjet">★★★★★</p>
+                        <p>"Mora nje Seiko per ditelindjen e vellait. Erdhi te neser ne Prizren, e paketuar shume bukur."</p>
+                        <strong>Blerta K.</strong>
+                        <span>Prizren</span>
+                    </div>
+                    <div class="pershtypja">
+                        <p class="yjet">★★★★★</p>
+                        <p>"Me ndihmuan ta zgjedh madhesine e duhur per doren time. Keshilla e tyre vlente me shume se zbritja."</p>
+                        <strong>Arton M.</strong>
+                        <span>Prishtine</span>
+                    </div>
+                    <div class="pershtypja">
+                        <p class="yjet">★★★★☆</p>
+                        <p>"Faqja eshte e qarte, filtrat punojne mire. Pagesa ne dorezim me dha siguri per blerjen e pare."</p>
+                        <strong>Dren H.</strong>
+                        <span>Ferizaj</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -326,49 +337,55 @@
                         <li><strong>Oferta</strong> - vendimi mbetet gjithmone i yti.</li>
                     </ol>
 
-                    <a class="butoni-kryesor" href="#kontakt">Kerko vleresim</a>
+                    <a class="butoni-kryesor butoni-ari" href="#kontakt">Kerko vleresim</a>
                 </div>
                 <img src="images/release-watch-cutout.webp" alt="Ore me fushe blu">
             </div>
         </section>
 
         <!-- BLOG -->
-        <section class="blog kontejner" id="blog">
-            <div class="seksioni-kreu">
-                <div>
-                    <p class="titull-i-vogel">Blog</p>
-                    <h2>Lexo, krahaso, vendos.</h2>
-                </div>
+        <section class="blog kontejner seksion" id="blog">
+            <div class="seksioni-kreu qender">
+                <p class="titull-i-vogel">Blog</p>
+                <h2>Lexo, krahaso, vendos.</h2>
                 <p>Udhezues te shkurter per ata qe duan ta kuptojne oren para se ta blejne.</p>
             </div>
 
             <div class="blog-lista">
                 <article class="postimi">
                     <img src="images/artikulli-1.jpg" alt="Ore premium ne ekspozite">
-                    <p class="postimi-info">Udhezues · 6 min lexim</p>
-                    <h3>Si ta zgjedhesh oren e pare premium</h3>
-                    <p>Buxheti, madhesia, mekanizmi dhe stili: kater vendime qe e bejne zgjedhjen me te qarte.</p>
+                    <div class="postimi-teksti">
+                        <p class="postimi-info">Udhezues · 6 min lexim</p>
+                        <h3>Si ta zgjedhesh oren e pare premium</h3>
+                        <p>Buxheti, madhesia, mekanizmi dhe stili: kater vendime qe e bejne zgjedhjen me te qarte.</p>
+                    </div>
                 </article>
 
                 <article class="postimi">
-                    <img src="images/artikulli-3.jpg" alt="Burre me ore duke lexuar gazeten">
-                    <p class="postimi-info">Teknologji · 7 min lexim</p>
-                    <h3>Ora diver: cfare ka rendesi pertej pamjes</h3>
-                    <p>Bezel-i, kurora dhe rezistenca ne uje te shpjeguara thjesht.</p>
+                    <img src="images/detaje/o34-1.jpg" alt="Bezel-i i nje ore diver">
+                    <div class="postimi-teksti">
+                        <p class="postimi-info">Teknologji · 7 min lexim</p>
+                        <h3>Ora diver: cfare ka rendesi pertej pamjes</h3>
+                        <p>Bezel-i, kurora dhe rezistenca ne uje te shpjeguara thjesht.</p>
+                    </div>
                 </article>
 
                 <article class="postimi">
-                    <img src="images/artikulli-4.jpg" alt="Grua me ore ne dore">
-                    <p class="postimi-info">Histori · 8 min lexim</p>
-                    <h3>Bulova: dizajn dhe momente historike</h3>
-                    <p>Nga reklamat e hershme deri te kronografi qe shkoi ne Hene.</p>
+                    <img class="foto-majtas" src="images/bulova-heritage-section.webp" alt="Reklama te vjetra te Bulova">
+                    <div class="postimi-teksti">
+                        <p class="postimi-info">Histori · 8 min lexim</p>
+                        <h3>Bulova: dizajn dhe momente historike</h3>
+                        <p>Nga reklamat e hershme deri te kronografi qe shkoi ne Hene.</p>
+                    </div>
                 </article>
 
                 <article class="postimi">
                     <img src="images/artikulli-5.jpg" alt="Ore klasike prane nje aparati">
-                    <p class="postimi-info">Kujdes · 4 min lexim</p>
-                    <h3>Si ta mbash oren ne gjendje te mire</h3>
-                    <p>Pastrimi, uji dhe servisi: zakone te vogla qe e zgjasin jeten e ores.</p>
+                    <div class="postimi-teksti">
+                        <p class="postimi-info">Kujdes · 4 min lexim</p>
+                        <h3>Si ta mbash oren ne gjendje te mire</h3>
+                        <p>Pastrimi, uji dhe servisi: zakone te vogla qe e zgjasin jeten e ores.</p>
+                    </div>
                 </article>
             </div>
         </section>
@@ -397,11 +414,11 @@
                     </details>
                     <details>
                         <summary>Si paguaj?</summary>
-                        <p>Pagesa behet ne dorezim, kur ta marresh oren.</p>
+                        <p>Pagesa behet ne dorezim, me para ose me karte, kur ta marresh oren.</p>
                     </details>
                     <details>
                         <summary>A ka garanci?</summary>
-                        <p>Garancia varet nga modeli dhe prodhuesi. Afati shkruhet ne dokumentet e ores.</p>
+                        <p>Po, 2 vjet per mekanizmin. Afati shkruhet ne kartelen e garancise.</p>
                     </details>
                     <details>
                         <summary>A me ndihmoni te zgjedh oren?</summary>
@@ -411,18 +428,60 @@
             </div>
         </section>
 
+        <!-- NEWSLETTER -->
+        <section class="newsletter">
+            <div class="kontejner newsletter-grid">
+                <div>
+                    <p class="titull-i-vogel">Newsletter</p>
+                    <h2>Merr ofertat te paret.</h2>
+                    <p>Nje email ne muaj me oret e reja dhe zbritjet. Pa spam.</p>
+                </div>
+                <form id="formaNewsletter">
+                    <input type="email" placeholder="Email-i yt" required>
+                    <button class="butoni-kryesor butoni-ari" type="submit">Regjistrohu</button>
+                    <p class="pergjigja" id="pergjigjaNewsletter"></p>
+                </form>
+            </div>
+        </section>
+
         <!-- KONTAKTI -->
-        <section class="kontakti kontejner" id="kontakt">
-            <img class="kontakti-foto" src="images/kontakti.jpg" alt="Njerez para nje dyqani me ore">
-            <p class="titull-i-vogel">Kontakt</p>
-            <h2>Ke nje pyetje?</h2>
-            <form id="formaKontaktit">
+        <section class="kontakti kontejner seksion" id="kontakt">
+            <div class="kontakti-info">
+                <p class="titull-i-vogel">Kontakt</p>
+                <h2>Ke nje pyetje?</h2>
+                <p>Na shkruaj ose na viziton ne dyqan. Pergjigjemi brenda dites.</p>
+
+                <div class="info-rreshti">
+                    <strong>Adresa</strong>
+                    <span>Rruga Nene Tereza 12, Prishtine</span>
+                </div>
+                <div class="info-rreshti">
+                    <strong>Telefoni</strong>
+                    <span>+383 44 123 456</span>
+                </div>
+                <div class="info-rreshti">
+                    <strong>Email</strong>
+                    <span>info@watchesshop.test</span>
+                </div>
+                <div class="info-rreshti">
+                    <strong>Orari</strong>
+                    <span>E hene - E shtune, 09:00 - 20:00</span>
+                </div>
+            </div>
+
+            <form id="formaKontaktit" class="kontakti-forma">
                 <input id="emriInput" type="text" placeholder="Emri dhe mbiemri" required>
                 <input type="email" placeholder="Email" required>
+                <select>
+                    <option>Pyetje per nje ore</option>
+                    <option>Porosia ime</option>
+                    <option>Servis dhe riparim</option>
+                    <option>Shit oren tende</option>
+                </select>
                 <textarea placeholder="Mesazhi yt" required></textarea>
                 <button class="butoni-kryesor" type="submit">Dergo mesazhin</button>
+                <p class="pergjigja" id="pergjigja"></p>
             </form>
-            <p class="pergjigja" id="pergjigja"></p>
         </section>
 
     </main>
@@ -431,25 +490,27 @@
     <footer>
         <div class="kontejner footer-kolonat">
             <div>
-                <a class="logo" href="#home"><span>W</span> WATCHES</a>
+                <a class="logo" href="index.html"><span>W</span> WATCHES <small>PRISHTINA</small></a>
                 <p>Koha e mire nuk matet vetem. Ajo zgjidhet me kujdes.</p>
+                <p>Rruga Nene Tereza 12, Prishtine<br>+383 44 123 456</p>
             </div>
 
             <div>
                 <h3>Dyqani</h3>
-                <a href="#home">Ballina</a>
-                <a href="#koleksioni">Koleksioni</a>
-                <a href="#terejat">Te rejat</a>
-                <a href="#shitoren">Shit oren tende</a>
+                <a href="index.html#koleksioni">Koleksioni</a>
+                <a href="index.html#terejat">Te rejat</a>
+                <a href="index.html?favoritet=1#koleksioni">Te preferuarat</a>
+                <a href="porosia.html">Porosia</a>
+                <a href="index.html#shitoren">Shit oren tende</a>
             </div>
 
             <div>
                 <h3>Informacion</h3>
-                <a href="#rrethnesh">Rreth nesh</a>
-                <a href="#artikulli">Artikulli</a>
-                <a href="#blog">Blog</a>
-                <a href="#faq">Pyetje te shpeshta</a>
-                <a href="#kontakt">Kontakt</a>
+                <a href="index.html#rrethnesh">Rreth nesh</a>
+                <a href="index.html#artikulli">Udhezues</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#faq">Pyetje te shpeshta</a>
+                <a href="index.html#kontakt">Kontakt</a>
             </div>
 
             <div>
@@ -461,8 +522,8 @@
         </div>
 
         <div class="kontejner footer-teksti">
-            <p>&copy; 2026 Watches Shop</p>
-            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React</p>
+            <p>&copy; 2026 Watches Shop · Pagesa ne dorezim · Garanci 2 vjet</p>
+            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React · Disa foto: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
         </div>
     </footer>
 
@@ -471,20 +532,26 @@
         <aside class="shporta">
             <div class="shporta-kreu">
                 <h2>Shporta ime</h2>
-                <button class="mbyll" id="mbyllShporten">✕</button>
+                <button class="mbyll" id="mbyllShporten" aria-label="Mbyll">✕</button>
             </div>
 
             <div class="shporta-lista" id="shportaLista"></div>
 
             <div class="shporta-fund">
-                <p>Totali: <strong id="totali">€0</strong></p>
-                <button class="butoni-kryesor" id="butoniPorosise">Perfundo porosine</button>
+                <p class="rreshti">Nentotali <span id="nentotali">€0</span></p>
+                <p class="rreshti">Transporti <span id="transporti">Falas</span></p>
+                <p class="rreshti totali">Totali <strong id="totali">€0</strong></p>
+                <p class="mesazhi-transportit" id="mesazhiTransportit"></p>
+                <button class="butoni-kryesor" id="butoniPorosise">Vazhdo te porosia</button>
             </div>
         </aside>
     </div>
 
     <!-- NJOFTIMI -->
     <div class="njoftimi" id="njoftimi"></div>
+
+    <!-- BUTONI KTHEHU LART -->
+    <button class="butoni-lart" id="butoniLart" aria-label="Kthehu lart">↑</button>
 
     <!-- JavaScript me DOM -->
     <script type="module" src="/script.js"></script>

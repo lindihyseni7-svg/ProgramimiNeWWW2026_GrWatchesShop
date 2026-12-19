@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Porosia | Watches Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SHIRITI LART -->
+    <div class="shiriti-lart">
+        <p>Transport falas per porosi mbi €300 · Kthim brenda 14 diteve · Garanci 2 vjet</p>
+    </div>
+
+    <!-- KREU: logo, menu, favoritet dhe shporta -->
+    <header class="kreu">
+        <div class="kontejner navigimi">
+            <a class="logo" href="index.html"><span>W</span> WATCHES <small>PRISHTINA</small></a>
+
+            <nav class="menu" id="menu">
+                <a href="index.html#home">Ballina</a>
+                <a href="index.html#koleksioni">Koleksioni</a>
+                <a href="index.html#terejat">Te rejat</a>
+                <a href="index.html#rrethnesh">Rreth nesh</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="index.html#kontakt">Kontakt</a>
+            </nav>
+
+            <div class="veprimet">
+                <a class="ikona-header" id="lidhjaFavoriteve" href="index.html?favoritet=1#koleksioni" title="Te preferuarat">
+                    ♡ <span class="numri" id="numriFavoriteve">0</span>
+                </a>
+                <button class="butoni-shporte" id="butoniShporte">
+                    Shporta <span class="numri" id="numriShportes">0</span>
+                </button>
+                <button class="menu-butoni" id="menuButoni" aria-label="Menuja">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="porosia kontejner">
+            <p class="navigimi-faqes"><a href="index.html">Ballina</a> / Porosia</p>
+            <h1 class="titulli-faqes">Perfundo porosine</h1>
+
+            <!-- Kur shporta eshte bosh -->
+            <div class="bosh" id="porosiaBosh">
+                Shporta eshte bosh. <a class="lidhja-e-erret" href="index.html#koleksioni">Shko te koleksioni</a>
+            </div>
+
+            <div class="porosia-grid" id="porosiaGrid">
+                <!-- FORMA -->
+                <form id="formaPorosise" novalidate>
+                    <h2>1. Te dhenat e tua</h2>
+                    <div class="dy-kolona">
+                        <label class="fusha">Emri dhe mbiemri
+                            <input id="emri" type="text" placeholder="p.sh. Arben Krasniqi">
+                            <small class="gabimi" id="gabimiEmri"></small>
+                        </label>
+                        <label class="fusha">Telefoni
+                            <input id="telefoni" type="tel" placeholder="p.sh. 044 123 456">
+                            <small class="gabimi" id="gabimiTelefoni"></small>
+                        </label>
+                    </div>
+                    <label class="fusha">Email
+                        <input id="email" type="email" placeholder="emri@shembull.com">
+                        <small class="gabimi" id="gabimiEmail"></small>
+                    </label>
+
+                    <h2>2. Adresa e dergeses</h2>
+                    <div class="dy-kolona">
+                        <label class="fusha">Qyteti
+                            <select id="qyteti">
+                                <option value="">Zgjidh qytetin</option>
+                                <option>Prishtine</option>
+                                <option>Prizren</option>
+                                <option>Peje</option>
+                                <option>Gjakove</option>
+                                <option>Ferizaj</option>
+                                <option>Gjilan</option>
+                                <option>Mitrovice</option>
+                                <option>Tjeter</option>
+                            </select>
+                            <small class="gabimi" id="gabimiQyteti"></small>
+                        </label>
+                        <label class="fusha">Adresa
+                            <input id="adresa" type="text" placeholder="Rruga dhe numri">
+                            <small class="gabimi" id="gabimiAdresa"></small>
+                        </label>
+                    </div>
+                    <label class="fusha">Shenim (opsional)
+                        <textarea id="shenimi" placeholder="p.sh. me thirr para se te vini"></textarea>
+                    </label>
+
+                    <h2>3. Pagesa</h2>
+                    <label class="kutia"><input type="radio" name="pagesa" value="Ne dorezim" checked> Pagesa ne dorezim (cash)</label>
+                    <label class="kutia"><input type="radio" name="pagesa" value="Me karte ne dorezim"> Me karte kur ta marresh oren</label>
+
+                    <button class="butoni-kryesor butoni-porosit" type="submit">Konfirmo porosine</button>
+                </form>
+
+                <!-- PERMBLEDHJA -->
+                <aside class="permbledhja">
+                    <h2>Porosia jote</h2>
+                    <div id="listaPorosise"></div>
+
+                    <div class="kuponi">
+                        <input id="kodiKuponit" type="text" placeholder="Kodi i kuponit">
+                        <button type="button" id="butoniKuponit">Apliko</button>
+                    </div>
+                    <p class="ndihme">Provo kodin <strong>STUDENT10</strong> per 10% zbritje.</p>
+                    <p class="mesazhi-kuponit" id="mesazhiKuponit"></p>
+
+                    <p class="rreshti">Nentotali <span id="pNentotali">€0</span></p>
+                    <p class="rreshti">Zbritja me kupon <span id="pZbritja">€0</span></p>
+                    <p class="rreshti">Transporti <span id="pTransporti">Falas</span></p>
+                    <p class="rreshti totali">Totali <strong id="pTotali">€0</strong></p>
+                </aside>
+            </div>
+
+            <!-- Pasi porosia konfirmohet -->
+            <div class="konfirmimi" id="konfirmimi">
+                <span class="shenja">✓</span>
+                <h2>Faleminderit per porosine!</h2>
+                <p>Numri i porosise: <strong id="numriPorosise"></strong></p>
+                <p id="tekstiKonfirmimit"></p>
+                <a class="butoni-kryesor" href="index.html#koleksioni">Vazhdo blerjen</a>
+            </div>
+
+            <!-- Porosite e meparshme (ruhen ne localStorage) -->
+            <div class="porosite-e-mia" id="porositeEMia"></div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="kontejner footer-kolonat">
+            <div>
+                <a class="logo" href="index.html"><span>W</span> WATCHES <small>PRISHTINA</small></a>
+                <p>Koha e mire nuk matet vetem. Ajo zgjidhet me kujdes.</p>
+                <p>Rruga Nene Tereza 12, Prishtine<br>+383 44 123 456</p>
+            </div>
+
+            <div>
+                <h3>Dyqani</h3>
+                <a href="index.html#koleksioni">Koleksioni</a>
+                <a href="index.html#terejat">Te rejat</a>
+                <a href="index.html?favoritet=1#koleksioni">Te preferuarat</a>
+                <a href="porosia.html">Porosia</a>
+                <a href="index.html#shitoren">Shit oren tende</a>
+            </div>
+
+            <div>
+                <h3>Informacion</h3>
+                <a href="index.html#rrethnesh">Rreth nesh</a>
+                <a href="index.html#artikulli">Udhezues</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#faq">Pyetje te shpeshta</a>
+                <a href="index.html#kontakt">Kontakt</a>
+            </div>
+
+            <div>
+                <h3>Grupi</h3>
+                <p>Arlind Hyseni</p>
+                <p>Enis Kraja</p>
+                <p>Nart Grapci</p>
+            </div>
+        </div>
+
+        <div class="kontejner footer-teksti">
+            <p>&copy; 2026 Watches Shop · Pagesa ne dorezim · Garanci 2 vjet</p>
+            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React · Disa foto: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+        </div>
+    </footer>
+
+    <!-- SHPORTA: paneli qe hapet nga e djathta -->
+    <div class="mbulesa" id="mbulesa">
+        <aside class="shporta">
+            <div class="shporta-kreu">
+                <h2>Shporta ime</h2>
+                <button class="mbyll" id="mbyllShporten" aria-label="Mbyll">✕</button>
+            </div>
+
+            <div class="shporta-lista" id="shportaLista"></div>
+
+            <div class="shporta-fund">
+                <p class="rreshti">Nentotali <span id="nentotali">€0</span></p>
+                <p class="rreshti">Transporti <span id="transporti">Falas</span></p>
+                <p class="rreshti totali">Totali <strong id="totali">€0</strong></p>
+                <p class="mesazhi-transportit" id="mesazhiTransportit"></p>
+                <button class="butoni-kryesor" id="butoniPorosise">Vazhdo te porosia</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- NJOFTIMI -->
+    <div class="njoftimi" id="njoftimi"></div>
+
+    <!-- BUTONI KTHEHU LART -->
+    <button class="butoni-lart" id="butoniLart" aria-label="Kthehu lart">↑</button>
+
+    <!-- Shporta dhe favoritet (DOM) -->
+    <script type="module" src="/js/shporta.js"></script>
+
+    <!-- Forma e porosise (DOM) -->
+    <script type="module" src="/js/porosia.js"></script>
+</body>
+</html>
