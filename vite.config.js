@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import { resolve } from "path";
 
-// Projekti ka tre faqe HTML, ndaj i tregojme Vite-it te gjitha
+// Projekti ka tre faqe HTML i tregojme Vite te gjitha
 export default defineConfig({
   base: "./",
   build: {

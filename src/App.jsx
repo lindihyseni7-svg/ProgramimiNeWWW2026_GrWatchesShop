@@ -1,24 +1,19 @@
 import React, { useState } from "react";
-import { oret, keshillat } from "./data.js";
+import { oret, keshillat } from "../js/data.js";
 import OraCard from "./OraCard.jsx";
 import FilterBar from "./FilterBar.jsx";
 import Keshilla from "./Keshilla.jsx";
 
 export default function App() {
-  const [kerkimi, setKerkimi] = useState("");
+  // State: kategoria e zgjedhur te "Te rejat"
   const [kategoria, setKategoria] = useState("Te gjitha");
 
-  // Te rejat jane oret qe kane eRe: true
+  // Te rejat jane oret e koleksionit qe kane eRe: true
   const oretERe = oret.filter(function (ora) {
-    return ora.eRe;
-  });
-
-  // Filtro oret sipas tekstit dhe kategorise
-  const oretEFiltruara = oretERe.filter(function (ora) {
-    const emri = (ora.marka + " " + ora.emri).toLowerCase();
-    const perputhetTeksti = emri.includes(kerkimi.trim().toLowerCase());
-    const perputhetKategoria = kategoria === "Te gjitha" || ora.kategoria === kategoria;
-    return perputhetTeksti && perputhetKategoria;
+    if (kategoria === "Te gjitha") {
+      return ora.eRe;
+    }
+    return ora.eRe && ora.kategoria === kategoria;
   });
 
   return (
@@ -26,42 +21,37 @@ export default function App() {
       {/* SEKSIONI: TE REJAT */}
       <section className="te-rejat kontejner seksion" id="terejat">
         <div className="seksioni-kreu qender">
-          <p className="titull-i-vogel">Te rejat (React)</p>
+          <p className="titull-i-vogel">Te rejat</p>
           <h2>Sapo arriten</h2>
-          <p>Kerko oren ose zgjidh kategorine.</p>
+          <p>Oret me te reja te koleksionit. Zgjidh kategorine.</p>
         </div>
 
-        <FilterBar
-          kerkimi={kerkimi}
-          onKerkimiChange={setKerkimi}
-          kategoria={kategoria}
-          onKategoriaChange={setKategoria}
-        />
+        <FilterBar kategoria={kategoria} ndryshoKategorine={setKategoria} />
 
-        <p className="numri-react">Numri i rezultateve: {oretEFiltruara.length}</p>
+        <p className="numri-react">{oretERe.length} ora te reja</p>
 
-        {oretEFiltruara.length > 0 ? (
-          <div className="produktet produktet-4">
-            {oretEFiltruara.map((ora) => (
-              <OraCard key={ora.id} ora={ora} />
-            ))}
-          </div>
-        ) : (
-          <p className="bosh-react">Nuk u gjet asnje ore.</p>
-        )}
+        <div className="produktet produktet-4">
+          {oretERe.map(function (ora) {
+            return <OraCard key={ora.id} ora={ora} />;
+          })}
+        </div>
+
+        <p className="qender">
+          <a className="butoni-dyte-erret" href="index.html?te-reja=1#koleksioni">Shiko te rejat ne koleksion →</a>
+        </p>
       </section>
 
       {/* SEKSIONI: KUJDESI PER OREN */}
       <section className="kujdesi kontejner seksion">
         <div className="seksioni-kreu qender">
-          <p className="titull-i-vogel">Keshilla (React)</p>
+          <p className="titull-i-vogel">Keshilla</p>
           <h2>Kujdesi per oren</h2>
         </div>
 
         <div className="keshillat">
-          {keshillat.map((k) => (
-            <Keshilla key={k.id} numri={k.id} titulli={k.titulli} teksti={k.teksti} />
-          ))}
+          {keshillat.map(function (k) {
+            return <Keshilla key={k.id} numri={k.id} titulli={k.titulli} teksti={k.teksti} />;
+          })}
         </div>
       </section>
     </div>

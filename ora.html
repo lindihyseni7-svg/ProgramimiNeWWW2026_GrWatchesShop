@@ -7,7 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="css/baza.css">
+    <link rel="stylesheet" href="css/karta.css">
+    <link rel="stylesheet" href="css/ora.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -32,12 +36,9 @@
             </nav>
 
             <div class="veprimet">
-                <a class="ikona-header" id="lidhjaFavoriteve" href="index.html?favoritet=1#koleksioni" title="Te preferuarat">
-                    ♡ <span class="numri" id="numriFavoriteve">0</span>
-                </a>
-                <button class="butoni-shporte" id="butoniShporte">
+                <a class="butoni-shporte" href="porosia.html">
                     Shporta <span class="numri" id="numriShportes">0</span>
-                </button>
+                </a>
                 <button class="menu-butoni" id="menuButoni" aria-label="Menuja">☰</button>
             </div>
         </div>
@@ -67,9 +68,6 @@
                     <div class="galeria">
                         <div class="galeria-kryesore">
                             <img id="fotoKryesore" src="images/ora-placeholder.svg" alt="">
-                            <button class="shigjeta majtas" id="fotoPara" aria-label="Foto e meparshme">&lsaquo;</button>
-                            <button class="shigjeta djathtas" id="fotoPas" aria-label="Foto e radhes">&rsaquo;</button>
-                            <span class="numri-fotos" id="numriFotos"></span>
                         </div>
                         <div class="galeria-te-vogla" id="fotoTeVogla"></div>
                     </div>
@@ -90,20 +88,10 @@
                             <li><span>Per</span><b id="oraGjinia"></b></li>
                         </ul>
 
-                        <!-- Kur ka stok -->
-                        <div class="blerja" id="blerjaMeStok">
-                            <div class="zgjedhja-sasise">
-                                <button id="ulSasine" aria-label="Ul sasine">-</button>
-                                <span id="sasia">1</span>
-                                <button id="rritSasine" aria-label="Rrit sasine">+</button>
-                            </div>
+                        <!-- Kur ora nuk eshte ne stok, JavaScript e fsheh butonin e shportes -->
+                        <div class="blerja">
                             <button class="butoni-kryesor" id="butoniShto">Shto ne shporte</button>
-                            <button class="butoni-zemra" id="butoniZemra" aria-label="Favorite">&#9825;</button>
-                        </div>
-
-                        <!-- Kur nuk ka stok -->
-                        <div class="blerja" id="blerjaPaStok" style="display: none;">
-                            <a class="butoni-kryesor" href="index.html#kontakt">Na pyet kur vjen perseri</a>
+                            <a class="butoni-kryesor" id="lidhjaPaStok" href="index.html#kontakt" style="display: none;">Na pyet kur vjen perseri</a>
                         </div>
 
                         <div class="garancite">
@@ -114,34 +102,23 @@
                     </div>
                 </div>
 
-                <!-- Tabet -->
-                <div class="tabet">
-                    <div class="tabet-butonat">
-                        <button class="aktive" data-tabi="tabiPershkrimi">Pershkrimi</button>
-                        <button data-tabi="tabiSpecifikimet">Specifikimet</button>
-                        <button data-tabi="tabiDergesa">Dergesa dhe kthimi</button>
+                <!-- Specifikimet dhe dergesa (pa tabe, te dyja te dukshme) -->
+                <div class="detajet-poshte">
+                    <div>
+                        <h2>Specifikimet</h2>
+                        <table class="tabela-spec">
+                            <tbody id="tabelaSpec"></tbody>
+                        </table>
                     </div>
-
-                    <div class="tabet-permbajtja">
-                        <div class="tabi" id="tabiPershkrimi">
-                            <p id="tabiTeksti"></p>
-                            <p>Cdo ore kontrollohet para dergeses dhe vjen me kutine origjinale, doracakun dhe kartelen e garancise.</p>
-                        </div>
-
-                        <div class="tabi" id="tabiSpecifikimet" style="display: none;">
-                            <table class="tabela-spec">
-                                <tbody id="tabelaSpec"></tbody>
-                            </table>
-                        </div>
-
-                        <div class="tabi" id="tabiDergesa" style="display: none;">
-                            <ul>
-                                <li>Dergesa brenda Kosoves zgjat 1 deri ne 3 dite pune.</li>
-                                <li>Transporti eshte falas per porosi mbi €300, perndryshe kushton €5.</li>
-                                <li>Ora mund te kthehet brenda 14 diteve me paketimin origjinal.</li>
-                                <li>Garanci 2 vjet per mekanizmin.</li>
-                            </ul>
-                        </div>
+                    <div>
+                        <h2>Dergesa dhe kthimi</h2>
+                        <ul class="lista-dergeses">
+                            <li>Dergesa brenda Kosoves zgjat 1 deri ne 3 dite pune.</li>
+                            <li>Transporti eshte falas per porosi mbi €300, perndryshe kushton €5.</li>
+                            <li>Ora mund te kthehet brenda 14 diteve me paketimin origjinal.</li>
+                            <li>Garanci 2 vjet per mekanizmin.</li>
+                            <li>Cdo ore vjen me kutine origjinale dhe kartelen e garancise.</li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -152,11 +129,6 @@
                 <div class="produktet produktet-4" id="teNgjashme"></div>
             </section>
 
-            <!-- Te shikuara se fundmi (ruhen ne localStorage) -->
-            <section class="kontejner seksion-i-vogel" id="seksioniShikuara" style="display: none;">
-                <h2>Te shikuara se fundmi</h2>
-                <div class="produktet produktet-4" id="teShikuara"></div>
-            </section>
         </div>
     </main>
 
@@ -173,7 +145,7 @@
                 <h3>Dyqani</h3>
                 <a href="index.html#koleksioni">Koleksioni</a>
                 <a href="index.html#terejat">Te rejat</a>
-                <a href="index.html?favoritet=1#koleksioni">Te preferuarat</a>
+                
                 <a href="porosia.html">Porosia</a>
                 <a href="index.html#shitoren">Shit oren tende</a>
             </div>
@@ -197,38 +169,14 @@
 
         <div class="kontejner footer-teksti">
             <p>&copy; 2026 Watches Shop · Pagesa ne dorezim · Garanci 2 vjet</p>
-            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React · Disa foto: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+            <a class="butoni-lart" href="#" title="Kthehu lart">↑</a>
+            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React</p>
         </div>
     </footer>
 
     <!-- SHPORTA: paneli qe hapet nga e djathta -->
-    <div class="mbulesa" id="mbulesa">
-        <aside class="shporta">
-            <div class="shporta-kreu">
-                <h2>Shporta ime</h2>
-                <button class="mbyll" id="mbyllShporten" aria-label="Mbyll">✕</button>
-            </div>
-
-            <div class="shporta-lista" id="shportaLista"></div>
-
-            <div class="shporta-fund">
-                <p class="rreshti">Nentotali <span id="nentotali">€0</span></p>
-                <p class="rreshti">Transporti <span id="transporti">Falas</span></p>
-                <p class="rreshti totali">Totali <strong id="totali">€0</strong></p>
-                <p class="mesazhi-transportit" id="mesazhiTransportit"></p>
-                <button class="butoni-kryesor" id="butoniPorosise">Vazhdo te porosia</button>
-            </div>
-        </aside>
-    </div>
-
     <!-- NJOFTIMI -->
     <div class="njoftimi" id="njoftimi"></div>
-
-    <!-- BUTONI KTHEHU LART -->
-    <button class="butoni-lart" id="butoniLart" aria-label="Kthehu lart">↑</button>
-
-    <!-- Shporta dhe favoritet (DOM) -->
-    <script type="module" src="/js/shporta.js"></script>
 
     <!-- Faqja e ores (JavaScript me DOM) -->
     <script type="module" src="/js/ora.js"></script>

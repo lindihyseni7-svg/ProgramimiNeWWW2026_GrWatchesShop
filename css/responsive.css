@@ -1,0 +1,288 @@
+/* =========================================================
+   WATCHES SHOP - RESPONSIVE
+   Ndryshimet per laptop te vogel, tablet dhe telefon. Ngarkohet e fundit.
+   Ngjyrat kryesore: e zeze #111214, ari #b08d57, krem #f5f2ec
+   ========================================================= */
+
+/* =========================================
+   24. LAPTOP I VOGEL (deri ne 1100px)
+   ========================================= */
+@media (max-width: 1100px) {
+    .menu {
+        gap: 18px;
+    }
+
+    .produktet,
+    .produktet-4 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .filtrat {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .fusha-kerkimi {
+        grid-column: 1 / -1;
+    }
+
+    .blog-lista {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================================
+   25. TABLETI (deri ne 860px)
+   ========================================= */
+@media (max-width: 860px) {
+    h1 {
+        font-size: 46px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .seksion,
+    .koleksioni,
+    .rreth-nesh,
+    .artikulli,
+    .klientet,
+    .faq,
+    .shit-oren {
+        padding: 64px 0;
+    }
+
+    .menu-butoni {
+        display: block;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 78px;
+        left: 0;
+        width: 100%;
+        padding: 10px 4%;
+        background: white;
+        border-bottom: 1px solid #e6e2da;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .menu.hapur {
+        display: block;
+    }
+
+    .menu a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid #f0ede7;
+    }
+
+    /* Ne ekran te vogel gradienti mbulon gjithe foton */
+    .hero {
+        min-height: 560px;
+        background-image: linear-gradient(90deg, rgba(17, 18, 20, 0.92) 0%, rgba(17, 18, 20, 0.7) 100%),
+            url("/images/hero-watches.webp");
+        background-size: cover;
+        background-position: 75% center;
+    }
+
+    .hero-teksti {
+        padding: 60px 0;
+    }
+
+    .kategorite-balline {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .produktet,
+    .produktet-4 {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filtrat {
+        display: none;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filtrat.hapur {
+        display: grid;
+    }
+
+    .ofertat,
+    .artikulli-grid,
+    .rreth-grid,
+    .shit-grid,
+    .faq-grid,
+    .kontakti,
+    .ora-grid,
+    .porosia-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .artikulli-grid img,
+    .rreth-grid img {
+        height: 320px;
+    }
+
+    .vlerat,
+    .klientet-lista,
+    .keshillat {
+        grid-template-columns: 1fr;
+    }
+
+    .kontrolli {
+        display: block;
+    }
+
+    .kontrolli img {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .galeria,
+    .permbledhja {
+        position: static;
+    }
+
+    .galeria-kryesore {
+        height: 420px;
+    }
+
+    .kategoria-karte {
+        height: 300px;
+    }
+
+    .footer-kolonat {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-teksti {
+        display: block;
+    }
+
+    .footer-teksti p {
+        margin-bottom: 8px;
+    }
+}
+
+/* =========================================
+   26. TELEFONI (deri ne 560px)
+   ========================================= */
+@media (max-width: 560px) {
+    h1 {
+        font-size: 40px;
+    }
+
+    .shiriti-lart {
+        font-size: 11px;
+    }
+
+    .navigimi {
+        height: 66px;
+    }
+
+    .menu {
+        top: 66px;
+    }
+
+    .logo small {
+        display: none;
+    }
+
+    .butoni-shporte {
+        padding: 10px 12px;
+    }
+
+    .hero-numrat {
+        gap: 22px;
+    }
+
+    .hero-numrat strong {
+        font-size: 22px;
+    }
+
+    .markat-shiriti span {
+        font-size: 17px;
+    }
+
+    .kategoria-karte h3 {
+        font-size: 20px;
+    }
+
+    .produktet,
+    .produktet-4 {
+        gap: 12px;
+    }
+
+    .karta-info {
+        padding: 12px;
+    }
+
+    .karta-foto {
+        height: 170px;
+    }
+
+    .kategoria-karte {
+        height: 220px;
+    }
+
+    .galeria-kryesore {
+        height: 340px;
+    }
+
+    .karta-info h3 {
+        font-size: 15px;
+    }
+
+    .karta-fund {
+        display: block;
+    }
+
+    .butoni-shto {
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .shiko-detajet {
+        display: none;
+    }
+
+    .filtrat,
+    .dy-kolona,
+    .blog-lista,
+    .footer-kolonat {
+        grid-template-columns: 1fr;
+    }
+
+    .oferta {
+        padding-left: 24px;
+    }
+
+    .oferta h3 {
+        font-size: 22px;
+    }
+
+    .oferta img {
+        width: 40%;
+        height: 220px;
+    }
+
+    .statistikat {
+        gap: 22px;
+    }
+
+    .ora-info h1 {
+        font-size: 32px;
+    }
+
+    .garancite {
+        grid-template-columns: 1fr;
+        text-align: left;
+    }
+
+    .kontakti-forma {
+        padding: 22px;
+    }
+}

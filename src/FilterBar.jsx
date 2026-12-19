@@ -1,31 +1,21 @@
 import React from "react";
-import { kategorite } from "./data.js";
+import { kategorite } from "../js/data.js";
 
-export default function FilterBar({ kerkimi, onKerkimiChange, kategoria, onKategoriaChange }) {
+// Butonat e kategorive. Kategoria e zgjedhur vjen nga App (props).
+export default function FilterBar(props) {
   return (
-    <div className="mjetet">
-      <label className="fusha" htmlFor="kerkimiReact">
-        Kerko
-        <input
-          id="kerkimiReact"
-          type="text"
-          value={kerkimi}
-          onChange={(e) => onKerkimiChange(e.target.value)}
-          placeholder="p.sh. Rolex"
-        />
-      </label>
-
-      <div className="kategorite">
-        {kategorite.map((kat) => (
-          <button
-            key={kat}
-            className={kategoria === kat ? "aktive" : ""}
-            onClick={() => onKategoriaChange(kat)}
-          >
+    <div className="kategorite">
+      {kategorite.map(function (kat) {
+        let klasa = "";
+        if (props.kategoria === kat) {
+          klasa = "aktive";
+        }
+        return (
+          <button key={kat} className={klasa} onClick={function () { props.ndryshoKategorine(kat); }}>
             {kat}
           </button>
-        ))}
-      </div>
+        );
+      })}
     </div>
   );
 }

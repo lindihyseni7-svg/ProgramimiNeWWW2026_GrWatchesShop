@@ -1,48 +1,24 @@
 // =====================================================
-// FAQJA E POROSISE (JavaScript me DOM)
-// Shfaq permbledhjen e shportes, kontrollon formen
-// dhe e ruan porosine ne localStorage.
+// FAQJA E SHPORTES DHE POROSISE (JavaScript me DOM)
+// 1. Shfaq oret ne shporte (me +, - dhe Hiq)
+// 2. Kontrollon formen dhe konfirmon porosine
 // =====================================================
-import { gjejOren, cmimiFinal, formatoCmimin } from "../src/data.js";
-import { merrShporten, llogaritShporten, zbraziShporten, shfaqNjoftimin } from "./shporta.js";
+import { gjejOren, cmimiFinal, formatoCmimin } from "./logic.js";
+import { merrShporten, ruajShporten, llogaritShporten } from "./shporta.js";
 
-const porosiaBosh = document.getElementById("porosiaBosh");
-const porosiaGrid = document.getElementById("porosiaGrid");
-const listaPorosise = document.getElementById("listaPorosise");
-const forma = document.getElementById("formaPorosise");
-const konfirmimi = document.getElementById("konfirmimi");
-
-const kodiKuponit = document.getElementById("kodiKuponit");
-const mesazhiKuponit = document.getElementById("mesazhiKuponit");
-
-let zbritjaKuponit = 0;   // ne perqindje
+const listaShportes = document.getElementById("listaShportes");
 
 
-// =====================================================
-// 1. PERMBLEDHJA E POROSISE
-// =====================================================
-function llogaritTotalin() {
-    const shumat = llogaritShporten();
-    const zbritja = Math.round((shumat.nentotali * zbritjaKuponit) / 100);
-    return {
-        nentotali: shumat.nentotali,
-        zbritja: zbritja,
-        transporti: shumat.transporti,
-        totali: shumat.nentotali - zbritja + shumat.transporti,
-    };
-}
-
-function shfaqPermbledhjen() {
+// 1. SHPORTA
+function shfaqShporten() {
     const shporta = merrShporten();
 
+    // Kur shporta eshte bosh shfaqim vetem mesazhin
     if (shporta.length === 0) {
-        porosiaBosh.style.display = "block";
-        porosiaGrid.style.display = "none";
+        document.getElementById("porosiaBosh").style.display = "block";
+        document.getElementById("porosiaGrid").style.display = "none";
         return;
     }
-
-    porosiaBosh.style.display = "none";
-    porosiaGrid.style.display = "grid";
 
     let html = "";
     for (let i = 0; i < shporta.length; i++) {
@@ -50,175 +26,108 @@ function shfaqPermbledhjen() {
         html = html +
             "<div class='rreshti-porosise'>" +
                 "<img src='" + ora.foto + "' alt='" + ora.emri + "'>" +
-                "<div><strong>" + ora.marka + " " + ora.emri + "</strong>" +
-                "<span>" + shporta[i].sasia + " x " + formatoCmimin(cmimiFinal(ora)) + "</span></div>" +
-                "<b>" + formatoCmimin(cmimiFinal(ora) * shporta[i].sasia) + "</b>" +
+                "<div>" +
+                    "<strong>" + ora.marka + " " + ora.emri + "</strong>" +
+                    "<span>" + formatoCmimin(cmimiFinal(ora)) + "</span>" +
+                    "<div class='sasia'>" +
+                        "<button data-veprimi='minus' data-id='" + ora.id + "'>-</button>" +
+                        "<b>" + shporta[i].sasia + "</b>" +
+                        "<button data-veprimi='plus' data-id='" + ora.id + "'>+</button>" +
+                        "<button class='hiq' data-veprimi='hiq' data-id='" + ora.id + "'>Hiq</button>" +
+                    "</div>" +
+                "</div>" +
             "</div>";
     }
-    listaPorosise.innerHTML = html;
+    listaShportes.innerHTML = html;
 
-    const totali = llogaritTotalin();
-    document.getElementById("pNentotali").textContent = formatoCmimin(totali.nentotali);
-    document.getElementById("pZbritja").textContent = "-" + formatoCmimin(totali.zbritja);
-    document.getElementById("pTransporti").textContent =
-        totali.transporti === 0 ? "Falas" : formatoCmimin(totali.transporti);
-    document.getElementById("pTotali").textContent = formatoCmimin(totali.totali);
+    const shumat = llogaritShporten();
+    document.getElementById("nentotali").textContent = formatoCmimin(shumat.nentotali);
+    document.getElementById("totali").textContent = formatoCmimin(shumat.totali);
+    if (shumat.transporti === 0) {
+        document.getElementById("transporti").textContent = "Falas";
+    } else {
+        document.getElementById("transporti").textContent = formatoCmimin(shumat.transporti);
+    }
 }
 
+// Nje event per te gjitha butonat e shportes (+, -, Hiq)
+listaShportes.addEventListener("click", function (event) {
+    const veprimi = event.target.dataset.veprimi;
+    const id = Number(event.target.dataset.id);
+    const shporta = merrShporten();
+    const eRe = [];   // shporta pas ndryshimit
 
-// =====================================================
-// 2. KUPONI
-// =====================================================
-document.getElementById("butoniKuponit").addEventListener("click", function () {
-    const kodi = kodiKuponit.value.trim().toUpperCase();
-
-    if (kodi === "STUDENT10") {
-        zbritjaKuponit = 10;
-        mesazhiKuponit.textContent = "Kuponi u aplikua: -10%";
-        mesazhiKuponit.className = "mesazhi-kuponit sukses";
-    } else {
-        zbritjaKuponit = 0;
-        mesazhiKuponit.textContent = "Ky kod nuk eshte valid.";
-        mesazhiKuponit.className = "mesazhi-kuponit gabim";
+    for (let i = 0; i < shporta.length; i++) {
+        const artikulli = shporta[i];
+        if (artikulli.id === id) {
+            if (veprimi === "plus" && artikulli.sasia < gjejOren(id).stoku) {
+                artikulli.sasia = artikulli.sasia + 1;
+            }
+            if (veprimi === "minus") {
+                artikulli.sasia = artikulli.sasia - 1;
+            }
+            if (veprimi === "hiq") {
+                artikulli.sasia = 0;
+            }
+        }
+        // Ruajme vetem oret qe kane sasi me te madhe se 0
+        if (artikulli.sasia > 0) {
+            eRe.push(artikulli);
+        }
     }
 
-    shfaqPermbledhjen();
+    ruajShporten(eRe);
+    shfaqShporten();
 });
 
 
-// =====================================================
-// 3. KONTROLLI I FORMES
-// =====================================================
+// 2. FORMA E POROSISE
+// Shfaq gabimin poshte fushes; kthen true nese fusha eshte ne rregull
+function kontrolloFushen(idFusha, eshteMire, mesazhi) {
+    const fusha = document.getElementById(idFusha);
+    const gabimi = fusha.parentElement.querySelector(".gabimi");
 
-// Shfaq ose fshin gabimin poshte nje fushe
-function vendosGabimin(idFusha, idGabimi, mesazhi) {
-    document.getElementById(idGabimi).textContent = mesazhi;
-    if (mesazhi === "") {
-        document.getElementById(idFusha).classList.remove("gabim");
-        return true;
+    if (eshteMire) {
+        gabimi.textContent = "";
+        fusha.classList.remove("gabim");
+    } else {
+        gabimi.textContent = mesazhi;
+        fusha.classList.add("gabim");
     }
-    document.getElementById(idFusha).classList.add("gabim");
-    return false;
+    return eshteMire;
 }
 
-function kontrolloFormen() {
+document.getElementById("formaPorosise").addEventListener("submit", function (event) {
+    event.preventDefault();   // faqja nuk rifreskohet
+
     const emri = document.getElementById("emri").value.trim();
     const telefoni = document.getElementById("telefoni").value.trim();
     const email = document.getElementById("email").value.trim();
     const qyteti = document.getElementById("qyteti").value;
     const adresa = document.getElementById("adresa").value.trim();
 
-    // Telefoni: lejohen vetem shifra, hapesira, + dhe -, dhe duhen te pakten 8 shifra
-    let shifrat = 0;
-    let telefoniOk = true;
-    for (let i = 0; i < telefoni.length; i++) {
-        const shkronja = telefoni[i];
-        if (shkronja >= "0" && shkronja <= "9") {
-            shifrat++;
-        } else if (shkronja !== " " && shkronja !== "+" && shkronja !== "-") {
-            telefoniOk = false;
-        }
-    }
-    if (shifrat < 8) {
-        telefoniOk = false;
-    }
+    // Kontrollojme te gjitha fushat (qe te shfaqen te gjitha gabimet njeheresh)
+    const ok1 = kontrolloFushen("emri", emri.length >= 3, "Shkruaj emrin dhe mbiemrin.");
+    const ok2 = kontrolloFushen("telefoni", telefoni.length >= 8, "Shkruaj nje numer telefoni valid.");
+    const ok3 = kontrolloFushen("email", email.includes("@") && email.includes("."), "Shkruaj nje email valid.");
+    const ok4 = kontrolloFushen("qyteti", qyteti !== "", "Zgjidh qytetin.");
+    const ok5 = kontrolloFushen("adresa", adresa.length >= 5, "Shkruaj adresen e plote.");
 
-    // Email: duhet te kete @ dhe nje pike pas @, pa hapesira
-    const pozitaEt = email.indexOf("@");
-    const emailOk = pozitaEt > 0 && email.indexOf(".", pozitaEt) > pozitaEt + 1 &&
-        !email.endsWith(".") && !email.includes(" ");
-
-    let gjithckaOk = true;
-
-    if (!vendosGabimin("emri", "gabimiEmri", emri.length < 3 ? "Shkruaj emrin dhe mbiemrin." : "")) gjithckaOk = false;
-    if (!vendosGabimin("telefoni", "gabimiTelefoni", telefoniOk ? "" : "Shkruaj nje numer telefoni valid.")) gjithckaOk = false;
-    if (!vendosGabimin("email", "gabimiEmail", emailOk ? "" : "Shkruaj nje email valid.")) gjithckaOk = false;
-    if (!vendosGabimin("qyteti", "gabimiQyteti", qyteti === "" ? "Zgjidh qytetin." : "")) gjithckaOk = false;
-    if (!vendosGabimin("adresa", "gabimiAdresa", adresa.length < 5 ? "Shkruaj adresen e plote." : "")) gjithckaOk = false;
-
-    return gjithckaOk;
-}
-
-// Krijon numer porosie si WS-261218-4821
-function krijoNumrinEPorosise() {
-    const data = new Date();
-    const viti = String(data.getFullYear()).slice(2);
-    let muaji = String(data.getMonth() + 1);
-    let dita = String(data.getDate());
-    if (muaji.length === 1) muaji = "0" + muaji;   // 7 -> "07"
-    if (dita.length === 1) dita = "0" + dita;
-    const rastesor = Math.floor(1000 + Math.random() * 9000);
-    return "WS-" + viti + muaji + dita + "-" + rastesor;
-}
-
-forma.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    if (!kontrolloFormen()) {
-        shfaqNjoftimin("Kontrollo fushat me te kuqe.", "gabim");
+    if (!ok1 || !ok2 || !ok3 || !ok4 || !ok5) {
         return;
     }
 
-    const totali = llogaritTotalin();
-    const porosia = {
-        numri: krijoNumrinEPorosise(),
-        data: new Date().toLocaleDateString("sq-AL"),
-        emri: document.getElementById("emri").value.trim(),
-        qyteti: document.getElementById("qyteti").value,
-        pagesa: document.querySelector("input[name='pagesa']:checked").value,
-        artikujt: merrShporten(),
-        totali: totali.totali,
-    };
-
-    // Ruajme porosine ne listen e porosive
-    const porosite = JSON.parse(localStorage.getItem("porosite") || "[]");
-    porosite.unshift(porosia);
-    localStorage.setItem("porosite", JSON.stringify(porosite));
-
-    zbraziShporten();
-
-    // Fshehim formen dhe shfaqim konfirmimin
-    porosiaGrid.style.display = "none";
-    konfirmimi.style.display = "block";
-    document.getElementById("numriPorosise").textContent = porosia.numri;
+    // Porosia u pranua: shfaqim konfirmimin dhe zbrazim shporten
+    const totali = llogaritShporten().totali;
+    document.getElementById("numriPorosise").textContent = "WS-" + Math.floor(10000 + Math.random() * 90000);
     document.getElementById("tekstiKonfirmimit").textContent =
-        porosia.emri + ", porosia prej " + formatoCmimin(porosia.totali) +
-        " do te dergohet ne " + porosia.qyteti + " per 1 deri ne 3 dite pune.";
+        emri + ", porosia prej " + formatoCmimin(totali) + " do te dergohet ne " + qyteti + " per 1 deri ne 3 dite pune.";
+
+    ruajShporten([]);
+    document.getElementById("porosiaGrid").style.display = "none";
+    document.getElementById("konfirmimi").style.display = "block";
     window.scrollTo(0, 0);
-
-    shfaqPorosite();
 });
 
 
-// =====================================================
-// 4. POROSITE E MIA
-// =====================================================
-function shfaqPorosite() {
-    const porosite = JSON.parse(localStorage.getItem("porosite") || "[]");
-    const vendi = document.getElementById("porositeEMia");
-
-    if (porosite.length === 0) {
-        vendi.innerHTML = "";
-        return;
-    }
-
-    let html = "<h2>Porosite e mia</h2><table><tr><th>Numri</th><th>Data</th><th>Artikuj</th><th>Totali</th><th>Statusi</th></tr>";
-    for (let i = 0; i < porosite.length; i++) {
-        let artikuj = 0;
-        for (let j = 0; j < porosite[i].artikujt.length; j++) {
-            artikuj = artikuj + porosite[i].artikujt[j].sasia;
-        }
-        html = html + "<tr><td>" + porosite[i].numri + "</td><td>" + porosite[i].data + "</td><td>" + artikuj +
-            "</td><td>" + formatoCmimin(porosite[i].totali) + "</td><td><span class='statusi'>Ne pritje</span></td></tr>";
-    }
-    html = html + "</table>";
-    vendi.innerHTML = html;
-}
-
-// Kur shporta ndryshohet nga paneli anesor, rifreskojme permbledhjen
-document.getElementById("shportaLista").addEventListener("click", function () {
-    setTimeout(shfaqPermbledhjen, 0);
-});
-
-shfaqPermbledhjen();
-shfaqPorosite();
+shfaqShporten();

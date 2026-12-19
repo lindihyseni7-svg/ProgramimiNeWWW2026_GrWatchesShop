@@ -1,0 +1,176 @@
+/* =========================================================
+   WATCHES SHOP - SHPORTA DHE POROSIA
+   Faqja e shportes dhe formes se porosise (porosia.html)
+   Ngjyrat kryesore: e zeze #111214, ari #b08d57, krem #f5f2ec
+   ========================================================= */
+
+/* =========================================
+   23. FAQJA E POROSISE (porosia.html)
+   ========================================= */
+.porosia {
+    padding: 36px 0 90px 0;
+}
+
+.titulli-faqes {
+    font-size: 46px;
+}
+
+.porosia-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.porosia form h2 {
+    margin: 30px 0 16px 0;
+    font-size: 22px;
+}
+
+.porosia .fusha {
+    margin: 0 0 14px 0;
+}
+
+.porosia .fusha textarea {
+    display: block;
+    width: 100%;
+    height: 90px;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #e6e2da;
+}
+
+.porosia .gabim {
+    border-color: #b6402f !important;
+}
+
+.gabimi {
+    display: block;
+    min-height: 16px;
+    margin-top: 4px;
+    color: #b6402f;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.dy-kolona {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.porosia .kutia {
+    margin-bottom: 10px;
+    padding: 14px;
+    border: 1px solid #e6e2da;
+}
+
+.butoni-porosit {
+    width: 100%;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.permbledhja {
+    position: sticky;
+    top: 100px;
+    padding: 28px;
+    background: #f5f2ec;
+}
+
+.permbledhja h2 {
+    font-size: 24px;
+}
+
+.rreshti-porosise {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e6e2da;
+    font-size: 14px;
+}
+
+.rreshti-porosise img {
+    width: 58px;
+    height: 58px;
+    object-fit: cover;
+}
+
+.rreshti-porosise div {
+    flex: 1;
+}
+
+.rreshti-porosise span {
+    display: block;
+    color: #4f535a;
+}
+
+.permbledhja .rreshti {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+
+.permbledhja .totali {
+    padding-top: 14px;
+    border-top: 1px solid #d8d2c6;
+    font-size: 21px;
+}
+
+.ndihme {
+    margin: 8px 0 0 0;
+    color: #4f535a;
+    font-size: 13px;
+}
+
+.konfirmimi {
+    display: none;
+    padding: 60px 30px;
+    text-align: center;
+    background: #f5f2ec;
+}
+
+.shenja {
+    display: inline-block;
+    width: 74px;
+    height: 74px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    color: white;
+    background: #2e7d4f;
+    font-size: 36px;
+    line-height: 74px;
+}
+
+.lidhja-e-erret {
+    color: #b08d57;
+    font-weight: 700;
+}
+
+/* Sasia ne shporte: - 1 + Hiq */
+.rreshti-porosise .sasia {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.sasia button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ddd4c5;
+    cursor: pointer;
+    background: white;
+}
+
+.sasia button:hover {
+    border-color: #111214;
+}
+
+.sasia .hiq {
+    width: auto;
+    padding: 0 10px;
+    color: #b6402f;
+}

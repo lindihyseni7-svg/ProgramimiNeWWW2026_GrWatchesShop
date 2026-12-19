@@ -7,7 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="css/baza.css">
+    <link rel="stylesheet" href="css/shporta.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -32,12 +35,9 @@
             </nav>
 
             <div class="veprimet">
-                <a class="ikona-header" id="lidhjaFavoriteve" href="index.html?favoritet=1#koleksioni" title="Te preferuarat">
-                    ♡ <span class="numri" id="numriFavoriteve">0</span>
-                </a>
-                <button class="butoni-shporte" id="butoniShporte">
+                <a class="butoni-shporte" href="porosia.html">
                     Shporta <span class="numri" id="numriShportes">0</span>
-                </button>
+                </a>
                 <button class="menu-butoni" id="menuButoni" aria-label="Menuja">☰</button>
             </div>
         </div>
@@ -45,8 +45,8 @@
 
     <main>
         <section class="porosia kontejner">
-            <p class="navigimi-faqes"><a href="index.html">Ballina</a> / Porosia</p>
-            <h1 class="titulli-faqes">Perfundo porosine</h1>
+            <p class="navigimi-faqes"><a href="index.html">Ballina</a> / Shporta</p>
+            <h1 class="titulli-faqes">Shporta dhe porosia</h1>
 
             <!-- Kur shporta eshte bosh -->
             <div class="bosh" id="porosiaBosh">
@@ -104,22 +104,15 @@
                     <button class="butoni-kryesor butoni-porosit" type="submit">Konfirmo porosine</button>
                 </form>
 
-                <!-- PERMBLEDHJA -->
+                <!-- SHPORTA: rreshtat krijohen me JavaScript (js/porosia.js) -->
                 <aside class="permbledhja">
-                    <h2>Porosia jote</h2>
-                    <div id="listaPorosise"></div>
+                    <h2>Shporta jote</h2>
+                    <div id="listaShportes"></div>
 
-                    <div class="kuponi">
-                        <input id="kodiKuponit" type="text" placeholder="Kodi i kuponit">
-                        <button type="button" id="butoniKuponit">Apliko</button>
-                    </div>
-                    <p class="ndihme">Provo kodin <strong>STUDENT10</strong> per 10% zbritje.</p>
-                    <p class="mesazhi-kuponit" id="mesazhiKuponit"></p>
-
-                    <p class="rreshti">Nentotali <span id="pNentotali">€0</span></p>
-                    <p class="rreshti">Zbritja me kupon <span id="pZbritja">€0</span></p>
-                    <p class="rreshti">Transporti <span id="pTransporti">Falas</span></p>
-                    <p class="rreshti totali">Totali <strong id="pTotali">€0</strong></p>
+                    <p class="rreshti">Nentotali <span id="nentotali">€0</span></p>
+                    <p class="rreshti">Transporti <span id="transporti">Falas</span></p>
+                    <p class="rreshti totali">Totali <strong id="totali">€0</strong></p>
+                    <p class="ndihme">Transporti eshte falas per porosi mbi €300.</p>
                 </aside>
             </div>
 
@@ -132,8 +125,6 @@
                 <a class="butoni-kryesor" href="index.html#koleksioni">Vazhdo blerjen</a>
             </div>
 
-            <!-- Porosite e meparshme (ruhen ne localStorage) -->
-            <div class="porosite-e-mia" id="porositeEMia"></div>
         </section>
     </main>
 
@@ -150,7 +141,7 @@
                 <h3>Dyqani</h3>
                 <a href="index.html#koleksioni">Koleksioni</a>
                 <a href="index.html#terejat">Te rejat</a>
-                <a href="index.html?favoritet=1#koleksioni">Te preferuarat</a>
+                
                 <a href="porosia.html">Porosia</a>
                 <a href="index.html#shitoren">Shit oren tende</a>
             </div>
@@ -174,38 +165,14 @@
 
         <div class="kontejner footer-teksti">
             <p>&copy; 2026 Watches Shop · Pagesa ne dorezim · Garanci 2 vjet</p>
-            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React · Disa foto: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+            <a class="butoni-lart" href="#" title="Kthehu lart">↑</a>
+            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React</p>
         </div>
     </footer>
 
     <!-- SHPORTA: paneli qe hapet nga e djathta -->
-    <div class="mbulesa" id="mbulesa">
-        <aside class="shporta">
-            <div class="shporta-kreu">
-                <h2>Shporta ime</h2>
-                <button class="mbyll" id="mbyllShporten" aria-label="Mbyll">✕</button>
-            </div>
-
-            <div class="shporta-lista" id="shportaLista"></div>
-
-            <div class="shporta-fund">
-                <p class="rreshti">Nentotali <span id="nentotali">€0</span></p>
-                <p class="rreshti">Transporti <span id="transporti">Falas</span></p>
-                <p class="rreshti totali">Totali <strong id="totali">€0</strong></p>
-                <p class="mesazhi-transportit" id="mesazhiTransportit"></p>
-                <button class="butoni-kryesor" id="butoniPorosise">Vazhdo te porosia</button>
-            </div>
-        </aside>
-    </div>
-
     <!-- NJOFTIMI -->
     <div class="njoftimi" id="njoftimi"></div>
-
-    <!-- BUTONI KTHEHU LART -->
-    <button class="butoni-lart" id="butoniLart" aria-label="Kthehu lart">↑</button>
-
-    <!-- Shporta dhe favoritet (DOM) -->
-    <script type="module" src="/js/shporta.js"></script>
 
     <!-- Forma e porosise (DOM) -->
     <script type="module" src="/js/porosia.js"></script>

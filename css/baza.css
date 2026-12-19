@@ -1,0 +1,500 @@
+/* =========================================================
+   WATCHES SHOP - BAZA
+   Stilet e perbashketa per te gjitha faqet: baza, butonat, header, footer, njoftimi
+   Ngjyrat kryesore: e zeze #111214, ari #b08d57, krem #f5f2ec
+   ========================================================= */
+
+/* =========================================
+   1. BAZA
+   ========================================= */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: #111214;
+    background: white;
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+    font-size: 15px;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    margin-bottom: 18px;
+    font-size: 64px;
+}
+
+h2 {
+    margin-bottom: 14px;
+    font-size: 40px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+/* Ky "kontejner" e mban permbajtjen ne mes te faqes */
+.kontejner {
+    width: 1200px;
+    max-width: 92%;
+    margin: 0 auto;
+}
+
+.seksion {
+    padding: 90px 0;
+}
+
+.titull-i-vogel {
+    margin: 0 0 12px 0;
+    color: #b08d57;
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.seksioni-kreu {
+    margin-bottom: 40px;
+}
+
+.seksioni-kreu p {
+    color: #4f535a;
+}
+
+.seksioni-kreu.qender {
+    max-width: 640px;
+    margin: 0 auto 44px auto;
+    text-align: center;
+}
+
+/* =========================================
+   2. BUTONAT DHE LINQET
+   ========================================= */
+.butoni-kryesor {
+    display: inline-block;
+    padding: 15px 28px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    background: #111214;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.butoni-kryesor:hover {
+    background: #b08d57;
+}
+
+.butoni-ari {
+    background: #b08d57;
+}
+
+.butoni-ari:hover {
+    background: #8f6f3f;
+}
+
+.butoni-dyte {
+    display: inline-block;
+    padding: 14px 26px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.butoni-dyte:hover {
+    color: #111214;
+    background: white;
+}
+
+.lidhja {
+    color: #b08d57;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.lidhja:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   3. KREU (shiriti, header, menu)
+   ========================================= */
+.shiriti-lart {
+    padding: 8px 0;
+    color: #d9d4ca;
+    background: #111214;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.shiriti-lart p {
+    margin: 0;
+}
+
+.kreu {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e6e2da;
+    transition: box-shadow 0.2s;
+}
+
+.navigimi {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 78px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #111214;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo span {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    text-align: center;
+    color: white;
+    background: #111214;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 20px;
+    letter-spacing: 0;
+}
+
+.logo small {
+    color: #b08d57;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    position: relative;
+    padding: 6px 0;
+    color: #111214;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Vija e arte poshte linkut kur kalon miun */
+.menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #b08d57;
+    transition: width 0.25s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+.veprimet {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.butoni-shporte {
+    padding: 11px 18px;
+    color: white;
+    background: #111214;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.butoni-shporte:hover {
+    background: #b08d57;
+}
+
+/* Rrethi i vogel me numer (favoritet dhe shporta) */
+.numri {
+    display: inline-block;
+    min-width: 20px;
+    height: 20px;
+    line-height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    color: white;
+    background: #b08d57;
+    font-family: "Manrope", Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.menu-butoni {
+    display: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+/* =========================================
+   NAVIGIMI I FAQES (Ballina / ...)
+   ========================================= */
+.navigimi-faqes {
+    margin: 0 0 28px 0;
+    color: #9a968e;
+    font-size: 13px;
+}
+
+.navigimi-faqes a {
+    color: #4f535a;
+    text-decoration: none;
+}
+
+.navigimi-faqes a:hover {
+    color: #b08d57;
+}
+
+/* =========================================
+   FUSHAT E FORMAVE (filtrat, kontakti, porosia)
+   ========================================= */
+.fusha {
+    display: block;
+    color: #4f535a;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.fusha input,
+.fusha select {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 11px 12px;
+    border: 1px solid #e6e2da;
+    color: #111214;
+    background: white;
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+/* Kur leviz me tastiere (Tab), elementi aktiv merr kornizë ari */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #b08d57;
+    outline-offset: 2px;
+}
+
+.fusha input:focus,
+.fusha select:focus {
+    outline: none;
+    border-color: #b08d57;
+}
+
+.kutia {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.kutia input {
+    width: 17px;
+    height: 17px;
+    accent-color: #b08d57;
+}
+
+.bosh {
+    display: none;
+    padding: 40px;
+    text-align: center;
+    color: #4f535a;
+    background: white;
+}
+
+.bosh-react {
+    padding: 40px;
+    text-align: center;
+    color: #4f535a;
+    background: #f5f2ec;
+}
+
+/* =========================================
+   19. FOOTER
+   ========================================= */
+footer {
+    padding: 60px 0 30px 0;
+    color: #dcd8d0;
+    background: #0b0c0d;
+}
+
+.footer-kolonat {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid #26282c;
+}
+
+.footer-kolonat h3 {
+    margin-bottom: 16px;
+    color: white;
+    font-size: 17px;
+}
+
+.footer-kolonat a {
+    display: block;
+    margin-bottom: 10px;
+    color: #dcd8d0;
+    text-decoration: none;
+}
+
+.footer-kolonat a:hover {
+    color: #b08d57;
+}
+
+.footer-kolonat p {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+footer .logo {
+    margin-bottom: 18px;
+    color: white;
+}
+
+footer .logo span {
+    color: #111214;
+    background: white;
+}
+
+.footer-teksti {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 13px;
+}
+
+.footer-teksti p {
+    margin: 0;
+}
+
+.sasia span {
+    display: inline;
+    margin: 0 10px;
+}
+
+.sasia button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #e6e2da;
+    cursor: pointer;
+    background: white;
+}
+
+.hiq {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #b6402f;
+    font-weight: 700;
+}
+
+/* =========================================
+   21. NJOFTIMI DHE BUTONI LART
+   ========================================= */
+.njoftimi {
+    display: none;
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 40;
+    padding: 14px 20px;
+    color: white;
+    background: #2e7d4f;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    font-weight: 600;
+}
+
+.njoftimi.shfaqur {
+    display: block;
+}
+
+.njoftimi.gabim {
+    background: #b6402f;
+}
+
+/* =========================================
+   SHIGJETA "KTHEHU LART" NE FOOTER (vetem HTML + CSS)
+   ========================================= */
+.butoni-lart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #b08d57;
+    border-radius: 50%;
+    color: #b08d57;
+    font-size: 18px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.butoni-lart:hover {
+    color: #111214;
+    background: #b08d57;
+    transform: translateY(-3px);
+}

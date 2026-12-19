@@ -1,0 +1,210 @@
+/* =========================================================
+   WATCHES SHOP - FAQJA E ORES
+   Detajet e ores (ora.html)
+   Ngjyrat kryesore: e zeze #111214, ari #b08d57, krem #f5f2ec
+   ========================================================= */
+
+/* =========================================
+   22. FAQJA E DETAJEVE (ora.html)
+   ========================================= */
+.faqja-ores {
+    padding: 36px 0 70px 0;
+}
+
+.ora-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.galeria {
+    position: sticky;
+    top: 100px;
+}
+
+.galeria-kryesore {
+    position: relative;
+    overflow: hidden;
+    height: 560px;
+    background: #f5f2ec;
+}
+
+.galeria-kryesore img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.galeria-te-vogla {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Fotot e vogla: kur kalon miun behen te plota dhe marrin kornize ari */
+.galeria-te-vogla img {
+    width: 92px;
+    height: 92px;
+    object-fit: cover;
+    border: 2px solid transparent;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.galeria-te-vogla img:hover {
+    border-color: #b08d57;
+    opacity: 1;
+}
+
+.ora-info h1 {
+    margin-bottom: 10px;
+    font-size: 44px;
+}
+
+.yjet-medha {
+    font-size: 17px;
+}
+
+.cmimi-madh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0 12px 0;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.cmimi-madh s {
+    color: #a3a3a3;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.stoku {
+    margin: 0 0 20px 0;
+    font-weight: 700;
+}
+
+.ne-stok {
+    color: #2e7d4f;
+}
+
+.pa-stok {
+    color: #b6402f;
+}
+
+.pershkrimi-shkurt {
+    color: #4b4e54;
+    line-height: 1.8;
+}
+
+.vecorite {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.vecorite li {
+    padding: 14px 16px;
+    background: #f5f2ec;
+    font-weight: 700;
+}
+
+.vecorite span {
+    display: block;
+    color: #4f535a;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.blerja {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.blerja .butoni-kryesor {
+    flex: 1;
+    text-align: center;
+}
+
+.garancite {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid #e6e2da;
+    font-size: 13px;
+    text-align: center;
+}
+
+.garancite p {
+    margin: 0;
+}
+
+.tabela-spec {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-spec th,
+.tabela-spec td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6e2da;
+    text-align: left;
+}
+
+.tabela-spec tr:nth-child(odd) {
+    background: #f5f2ec;
+}
+
+.tabela-spec th {
+    width: 40%;
+    color: #4f535a;
+    font-weight: 600;
+}
+
+.seksion-i-vogel {
+    padding-bottom: 80px;
+}
+
+.seksion-i-vogel h2 {
+    font-size: 32px;
+}
+
+/* =========================================
+   FAQJA E ORES: SPECIFIKIMET DHE DERGESA
+   ========================================= */
+.detajet-poshte {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid #e6e2da;
+}
+
+.detajet-poshte h2 {
+    font-size: 26px;
+}
+
+.lista-dergeses {
+    margin: 0;
+    padding-left: 20px;
+    color: #4f535a;
+    line-height: 2;
+}
+
+@media (max-width: 860px) {
+    .detajet-poshte {
+        grid-template-columns: 1fr;
+    }
+}

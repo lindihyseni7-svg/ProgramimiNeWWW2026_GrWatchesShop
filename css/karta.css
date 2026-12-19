@@ -1,0 +1,195 @@
+/* =========================================================
+   WATCHES SHOP - KARTA E ORES
+   Karta qe perdoret ne koleksion, te rejat dhe te ngjashmet
+   Ngjyrat kryesore: e zeze #111214, ari #b08d57, krem #f5f2ec
+   ========================================================= */
+
+/* =========================================
+   8. KARTA E ORES
+   ========================================= */
+.produktet {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.produktet-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* Kartat kane ngjyre rere (pak me te erreta se sfondi) dhe tekst te erret */
+.karta {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: #111214;
+    background: #ece6dc;
+    border: 1px solid #ddd4c5;
+    transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
+}
+
+.karta:hover {
+    transform: translateY(-6px);
+    border-color: #b08d57;
+    box-shadow: 0 18px 36px rgba(17, 18, 20, 0.14);
+}
+
+.karta-foto {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 280px;
+    background: #f5f2ec;
+}
+
+/* Foto e dyte (detaji i ores) shfaqet kur kalon miun mbi karte */
+.karta-foto .foto-dyte {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+}
+
+.karta:hover .foto-dyte {
+    opacity: 1;
+}
+
+.karta-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.35s, transform 0.5s;
+}
+
+.shiko-detajet {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    padding: 9px 16px;
+    color: #111214;
+    background: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translate(-50%, 10px);
+    transition: 0.25s;
+}
+
+.karta:hover .shiko-detajet {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.etiketat {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    gap: 6px;
+}
+
+.etiketa {
+    padding: 5px 10px;
+    color: white;
+    background: #111214;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.etiketa-zbritje {
+    background: #b6402f;
+}
+
+.karta-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px;
+}
+
+.marka {
+    margin: 0 0 4px 0;
+    color: #7a5c2e;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.karta-info h3 {
+    margin-bottom: 6px;
+    font-size: 19px;
+}
+
+.karta-info h3 a {
+    color: #111214;
+    text-decoration: none;
+}
+
+.karta-info h3 a:hover {
+    color: #b08d57;
+}
+
+.yjet {
+    margin: 0 0 14px 0;
+    color: #d6a531;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.yjet span {
+    color: #4f535a;
+    letter-spacing: 0;
+}
+
+.karta-fund {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #d3c9b8;
+}
+
+.cmimi {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.cmimi s {
+    display: block;
+    color: #7d7870;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.butoni-shto {
+    padding: 10px 14px;
+    border: 1px solid #111214;
+    cursor: pointer;
+    color: #111214;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.butoni-shto:hover {
+    color: white;
+    background: #111214;
+}
+
+.butoni-shto:disabled {
+    cursor: not-allowed;
+    color: #8b877f;
+    border-color: #cfc6b6;
+    background: transparent;
+}

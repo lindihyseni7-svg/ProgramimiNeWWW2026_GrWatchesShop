@@ -7,7 +7,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="css/baza.css">
+    <link rel="stylesheet" href="css/karta.css">
+    <link rel="stylesheet" href="css/ballina.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -32,12 +36,9 @@
             </nav>
 
             <div class="veprimet">
-                <a class="ikona-header" id="lidhjaFavoriteve" href="index.html?favoritet=1#koleksioni" title="Te preferuarat">
-                    ♡ <span class="numri" id="numriFavoriteve">0</span>
-                </a>
-                <button class="butoni-shporte" id="butoniShporte">
+                <a class="butoni-shporte" href="porosia.html">
                     Shporta <span class="numri" id="numriShportes">0</span>
-                </button>
+                </a>
                 <button class="menu-butoni" id="menuButoni" aria-label="Menuja">☰</button>
             </div>
         </div>
@@ -57,8 +58,8 @@
                         <a class="butoni-dyte" href="#terejat">Te rejat</a>
                     </div>
                     <div class="hero-numrat">
-                        <p><strong>44</strong> ora ne stok</p>
-                        <p><strong>20+</strong> marka</p>
+                        <p><strong>44</strong> modele</p>
+                        <p><strong>26</strong> marka</p>
                         <p><strong>4.8★</strong> vleresimi</p>
                     </div>
                 </div>
@@ -85,38 +86,38 @@
             </div>
 
             <div class="kategorite-balline">
-                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Luksoze">
+                <a class="kategoria-karte" href="index.html?kategoria=Luksoze#koleksioni">
                     <img src="images/o1.jpg" alt="Rolex Day-Date">
                     <div>
                         <h3>Luksoze</h3>
-                        <p><span data-numri="Luksoze">0</span> ora</p>
+                        <p>10 ora</p>
                     </div>
                 </a>
-                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Sportive">
+                <a class="kategoria-karte" href="index.html?kategoria=Sportive#koleksioni">
                     <img src="images/emporio-armani-diver-card.jpg" alt="Ore sportive diver">
                     <div>
                         <h3>Sportive</h3>
-                        <p><span data-numri="Sportive">0</span> ora</p>
+                        <p>9 ora</p>
                     </div>
                 </a>
-                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Klasike">
+                <a class="kategoria-karte" href="index.html?kategoria=Klasike#koleksioni">
                     <img src="images/bulova-rectangular-card.jpg" alt="Ore klasike me lekure">
                     <div>
                         <h3>Klasike</h3>
-                        <p><span data-numri="Klasike">0</span> ora</p>
+                        <p>16 ora</p>
                     </div>
                 </a>
-                <a class="kategoria-karte" href="#koleksioni" data-kategoria="Smart">
+                <a class="kategoria-karte" href="index.html?kategoria=Smart#koleksioni">
                     <img src="images/smart-watch-card.jpg" alt="Smartwatch">
                     <div>
                         <h3>Smart</h3>
-                        <p><span data-numri="Smart">0</span> ora</p>
+                        <p>9 ora</p>
                     </div>
                 </a>
             </div>
         </section>
 
-        <!-- KOLEKSIONI: kartat krijohen me JavaScript nga src/data.js -->
+        <!-- KOLEKSIONI: kartat krijohen me JavaScript (js/ballina.js) nga js/data.js -->
         <section class="koleksioni" id="koleksioni">
             <div class="kontejner">
                 <div class="seksioni-kreu qender">
@@ -125,13 +126,11 @@
                     <p>Kerko, filtro sipas markes, cmimit ose kategorise dhe kliko nje ore per te pare detajet.</p>
                 </div>
 
-                <!-- Ne telefon filtrat hapen me kete buton -->
-                <button class="butoni-filtrave" id="butoniFiltrave" type="button">☰ Filtrat dhe renditja</button>
 
                 <div class="filtrat" id="filtrat">
                     <label class="fusha fusha-kerkimi">
                         Kerko
-                        <input id="kerkimi" type="text" placeholder="Rolex, Seiko, lekure...">
+                        <input id="kerkimi" type="text" placeholder="p.sh. Rolex, Submariner...">
                     </label>
 
                     <label class="fusha">
@@ -145,20 +144,10 @@
                         Kategoria
                         <select id="zgjedhjaKategorise">
                             <option value="">Te gjitha</option>
-                        </select>
-                    </label>
-
-                    <label class="fusha">
-                        Per
-                        <select id="zgjedhjaGjinise">
-                            <option value="">Te gjithe</option>
-                        </select>
-                    </label>
-
-                    <label class="fusha">
-                        Mekanizmi
-                        <select id="zgjedhjaMekanizmit">
-                            <option value="">Te gjithe</option>
+                            <option value="Luksoze">Luksoze</option>
+                            <option value="Sportive">Sportive</option>
+                            <option value="Klasike">Klasike</option>
+                            <option value="Smart">Smart</option>
                         </select>
                     </label>
 
@@ -166,11 +155,10 @@
                         Cmimi
                         <select id="zgjedhjaCmimit">
                             <option value="">Cdo cmim</option>
-                            <option value="0-200">Deri ne €200</option>
-                            <option value="200-500">€200 - €500</option>
-                            <option value="500-2000">€500 - €2,000</option>
-                            <option value="2000-10000">€2,000 - €10,000</option>
-                            <option value="10000-1000000">Mbi €10,000</option>
+                            <option value="200">Deri ne €200</option>
+                            <option value="500">Deri ne €500</option>
+                            <option value="2000">Deri ne €2,000</option>
+                            <option value="10000">Deri ne €10,000</option>
                         </select>
                     </label>
 
@@ -178,27 +166,19 @@
                         Rendit sipas
                         <select id="renditja">
                             <option value="">Te rekomanduarat</option>
-                            <option value="cmimi-rrites">Cmimi: nga me i liri</option>
-                            <option value="cmimi-zbrites">Cmimi: nga me i shtrenjti</option>
-                            <option value="emri">Emri: A - Z</option>
-                            <option value="vleresimi">Vleresimi me i larte</option>
-                            <option value="zbritja">Zbritja me e madhe</option>
+                            <option value="lire">Cmimi: nga me i liri</option>
+                            <option value="shtrenjte">Cmimi: nga me i shtrenjti</option>
                         </select>
                     </label>
 
                     <div class="filtrat-poshte">
-                        <label class="kutia"><input id="vetemZbritje" type="checkbox"> Me zbritje</label>
-                        <label class="kutia"><input id="vetemStok" type="checkbox"> Ne stok</label>
-                        <label class="kutia"><input id="vetemFavorite" type="checkbox"> Te preferuarat ♥</label>
-                        <button class="butoni-pastro" id="butoniPastro" type="button">Pastro filtrat</button>
+                        <label class="kutia"><input id="vetemTeReja" type="checkbox"> Vetem te rejat</label>
                     </div>
                 </div>
 
                 <p class="teksti-rezultatit" id="tekstiRezultatit"></p>
 
                 <div class="produktet" id="listaProdukteve"></div>
-
-                <p class="bosh" id="mesazhiBosh">Nuk u gjet asnje ore. Provo te ndryshosh filtrat.</p>
 
                 <div class="me-shume">
                     <button class="butoni-kryesor" id="butoniMeShume" type="button">Shfaq me shume</button>
@@ -208,7 +188,7 @@
 
         <!-- OFERTAT: dy banera -->
         <section class="kontejner seksion ofertat">
-            <a class="oferta oferta-erret" href="#koleksioni" data-kategoria="Luksoze">
+            <a class="oferta oferta-erret" href="index.html?kategoria=Luksoze#koleksioni">
                 <div>
                     <p class="titull-i-vogel">Koleksioni luksoz</p>
                     <h3>Rolex, Omega dhe Audemars Piguet</h3>
@@ -216,7 +196,7 @@
                 </div>
                 <img src="images/o6.jpg" alt="Audemars Piguet Royal Oak">
             </a>
-            <a class="oferta oferta-ari" href="#koleksioni" data-kategoria="Smart">
+            <a class="oferta oferta-ari" href="index.html?kategoria=Smart#koleksioni">
                 <div>
                     <p class="titull-i-vogel">Oferta e javes</p>
                     <h3>Smartwatch deri ne -20%</h3>
@@ -428,21 +408,6 @@
             </div>
         </section>
 
-        <!-- NEWSLETTER -->
-        <section class="newsletter">
-            <div class="kontejner newsletter-grid">
-                <div>
-                    <p class="titull-i-vogel">Newsletter</p>
-                    <h2>Merr ofertat te paret.</h2>
-                    <p>Nje email ne muaj me oret e reja dhe zbritjet. Pa spam.</p>
-                </div>
-                <form id="formaNewsletter">
-                    <input type="email" placeholder="Email-i yt" required>
-                    <button class="butoni-kryesor butoni-ari" type="submit">Regjistrohu</button>
-                    <p class="pergjigja" id="pergjigjaNewsletter"></p>
-                </form>
-            </div>
-        </section>
 
         <!-- KONTAKTI -->
         <section class="kontakti kontejner seksion" id="kontakt">
@@ -470,15 +435,15 @@
             </div>
 
             <form id="formaKontaktit" class="kontakti-forma">
-                <input id="emriInput" type="text" placeholder="Emri dhe mbiemri" required>
-                <input type="email" placeholder="Email" required>
-                <select>
+                <input id="emriInput" type="text" placeholder="Emri dhe mbiemri" aria-label="Emri dhe mbiemri" required>
+                <input type="email" placeholder="Email" aria-label="Email" required>
+                <select aria-label="Tema e mesazhit">
                     <option>Pyetje per nje ore</option>
                     <option>Porosia ime</option>
                     <option>Servis dhe riparim</option>
                     <option>Shit oren tende</option>
                 </select>
-                <textarea placeholder="Mesazhi yt" required></textarea>
+                <textarea placeholder="Mesazhi yt" aria-label="Mesazhi" required></textarea>
                 <button class="butoni-kryesor" type="submit">Dergo mesazhin</button>
                 <p class="pergjigja" id="pergjigja"></p>
             </form>
@@ -499,7 +464,7 @@
                 <h3>Dyqani</h3>
                 <a href="index.html#koleksioni">Koleksioni</a>
                 <a href="index.html#terejat">Te rejat</a>
-                <a href="index.html?favoritet=1#koleksioni">Te preferuarat</a>
+                
                 <a href="porosia.html">Porosia</a>
                 <a href="index.html#shitoren">Shit oren tende</a>
             </div>
@@ -523,38 +488,17 @@
 
         <div class="kontejner footer-teksti">
             <p>&copy; 2026 Watches Shop · Pagesa ne dorezim · Garanci 2 vjet</p>
-            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React · Disa foto: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></p>
+            <a class="butoni-lart" href="#" title="Kthehu lart">↑</a>
+            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React</p>
         </div>
     </footer>
 
     <!-- SHPORTA: paneli qe hapet nga e djathta -->
-    <div class="mbulesa" id="mbulesa">
-        <aside class="shporta">
-            <div class="shporta-kreu">
-                <h2>Shporta ime</h2>
-                <button class="mbyll" id="mbyllShporten" aria-label="Mbyll">✕</button>
-            </div>
-
-            <div class="shporta-lista" id="shportaLista"></div>
-
-            <div class="shporta-fund">
-                <p class="rreshti">Nentotali <span id="nentotali">€0</span></p>
-                <p class="rreshti">Transporti <span id="transporti">Falas</span></p>
-                <p class="rreshti totali">Totali <strong id="totali">€0</strong></p>
-                <p class="mesazhi-transportit" id="mesazhiTransportit"></p>
-                <button class="butoni-kryesor" id="butoniPorosise">Vazhdo te porosia</button>
-            </div>
-        </aside>
-    </div>
-
     <!-- NJOFTIMI -->
     <div class="njoftimi" id="njoftimi"></div>
 
-    <!-- BUTONI KTHEHU LART -->
-    <button class="butoni-lart" id="butoniLart" aria-label="Kthehu lart">↑</button>
-
     <!-- JavaScript me DOM -->
-    <script type="module" src="/script.js"></script>
+    <script type="module" src="/js/ballina.js"></script>
 
     <!-- React (fillon nga src/main.jsx) -->
     <script type="module" src="/src/main.jsx"></script>
