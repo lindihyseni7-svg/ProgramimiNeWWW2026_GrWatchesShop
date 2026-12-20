@@ -85,3 +85,18 @@ export function krijoKarten(ora) {
 
     return karta;
 }
+
+// Shfaq gabimin poshte fushes; kthen true nese fusha eshte ne rregull
+export function kontrolloFushen(idFusha, eshteMire, mesazhi) {
+    const fusha = document.getElementById(idFusha);
+    const gabimi = fusha.parentElement.querySelector(".gabimi");
+
+    if (eshteMire) {
+        gabimi.textContent = "";
+        fusha.classList.remove("gabim");
+    } else {
+        gabimi.textContent = mesazhi;
+        fusha.classList.add("gabim");
+    }
+    return eshteMire;
+}

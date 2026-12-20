@@ -31,7 +31,7 @@
                 <a href="index.html#rrethnesh">Rreth nesh</a>
                 <a href="index.html#blog">Blog</a>
                 <a href="index.html#faq">FAQ</a>
-                <a href="index.html#kontakt">Kontakt</a>
+                <a href="kontakti.html">Kontakt</a>
             </nav>
 
             <div class="veprimet">
@@ -58,24 +58,24 @@
                 <form id="formaPorosise" novalidate>
                     <h2>1. Te dhenat e tua</h2>
                     <div class="dy-kolona">
-                        <label class="fusha">Emri dhe mbiemri
-                            <input id="emri" type="text" placeholder="p.sh. Arben Krasniqi">
+                        <label class="fusha" for="emri">Emri dhe mbiemri
+                            <input id="emri" name="emri" type="text" placeholder="p.sh. Arben Krasniqi" required>
                             <small class="gabimi" id="gabimiEmri"></small>
                         </label>
-                        <label class="fusha">Telefoni
-                            <input id="telefoni" type="tel" placeholder="p.sh. 044 123 456">
+                        <label class="fusha" for="telefoni">Telefoni
+                            <input id="telefoni" name="telefoni" type="tel" placeholder="p.sh. 044 123 456" required>
                             <small class="gabimi" id="gabimiTelefoni"></small>
                         </label>
                     </div>
-                    <label class="fusha">Email
-                        <input id="email" type="email" placeholder="emri@shembull.com">
+                    <label class="fusha" for="email">Email
+                        <input id="email" name="email" type="email" placeholder="emri@shembull.com" required>
                         <small class="gabimi" id="gabimiEmail"></small>
                     </label>
 
                     <h2>2. Adresa e dergeses</h2>
                     <div class="dy-kolona">
-                        <label class="fusha">Qyteti
-                            <select id="qyteti">
+                        <label class="fusha" for="qyteti">Qyteti
+                            <select id="qyteti" name="qyteti" required>
                                 <option value="">Zgjidh qytetin</option>
                                 <option>Prishtine</option>
                                 <option>Prizren</option>
@@ -88,18 +88,18 @@
                             </select>
                             <small class="gabimi" id="gabimiQyteti"></small>
                         </label>
-                        <label class="fusha">Adresa
-                            <input id="adresa" type="text" placeholder="Rruga dhe numri">
+                        <label class="fusha" for="adresa">Adresa
+                            <input id="adresa" name="adresa" type="text" placeholder="Rruga dhe numri" required>
                             <small class="gabimi" id="gabimiAdresa"></small>
                         </label>
                     </div>
-                    <label class="fusha">Shenim (opsional)
-                        <textarea id="shenimi" placeholder="p.sh. me thirr para se te vini"></textarea>
+                    <label class="fusha" for="shenimi">Shenim (opsional)
+                        <textarea id="shenimi" name="shenimi" placeholder="p.sh. me thirr para se te vini"></textarea>
                     </label>
 
                     <h2>3. Pagesa</h2>
-                    <label class="kutia"><input type="radio" name="pagesa" value="Ne dorezim" checked> Pagesa ne dorezim (cash)</label>
-                    <label class="kutia"><input type="radio" name="pagesa" value="Me karte ne dorezim"> Me karte kur ta marresh oren</label>
+                    <label class="kutia" for="pagesaCash"><input id="pagesaCash" type="radio" name="pagesa" value="Ne dorezim" checked> Pagesa ne dorezim (cash)</label>
+                    <label class="kutia" for="pagesaKarte"><input id="pagesaKarte" type="radio" name="pagesa" value="Me karte ne dorezim"> Me karte kur ta marresh oren</label>
 
                     <button class="butoni-kryesor butoni-porosit" type="submit">Konfirmo porosine</button>
                 </form>
@@ -119,7 +119,7 @@
             <!-- Pasi porosia konfirmohet -->
             <div class="konfirmimi" id="konfirmimi">
                 <span class="shenja">✓</span>
-                <h2>Faleminderit per porosine!</h2>
+                <h2>Porosia u plotesua (demonstrim)</h2>
                 <p>Numri i porosise: <strong id="numriPorosise"></strong></p>
                 <p id="tekstiKonfirmimit"></p>
                 <a class="butoni-kryesor" href="index.html#koleksioni">Vazhdo blerjen</a>
@@ -152,7 +152,7 @@
                 <a href="index.html#artikulli">Udhezues</a>
                 <a href="index.html#blog">Blog</a>
                 <a href="index.html#faq">Pyetje te shpeshta</a>
-                <a href="index.html#kontakt">Kontakt</a>
+                <a href="kontakti.html">Kontakt</a>
             </div>
 
             <div>

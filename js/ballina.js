@@ -74,6 +74,13 @@ function shfaqOret() {
 
     document.getElementById("tekstiRezultatit").textContent = rezultati.length + " ora u gjeten";
 
+    // Mesazhi kur asnje ore nuk i ploteson filtrat
+    if (rezultati.length === 0) {
+        document.getElementById("paRezultate").style.display = "block";
+    } else {
+        document.getElementById("paRezultate").style.display = "none";
+    }
+
     // Butoni shfaqet vetem kur ka ende ora te pashfaqura
     if (rezultati.length > saShfaqen) {
         butoniMeShume.style.display = "inline-block";
@@ -101,18 +108,22 @@ butoniMeShume.addEventListener("click", function () {
     shfaqOret();
 });
 
+// "Shfaq te gjitha oret" i zbraz te gjithe filtrat
+document.getElementById("butoniPastro").addEventListener("click", function () {
+    kerkimi.value = "";
+    zgjedhjaMarkes.value = "";
+    zgjedhjaKategorise.value = "";
+    zgjedhjaCmimit.value = "";
+    vetemTeReja.checked = false;
+    kurNdryshonFiltri();
+    kerkimi.focus();   // butoni fshihet, prandaj fokusi kalon te kerkimi
+});
+
 // Nje event per te gjitha butonat "+ Shporte" (event delegation)
 listaProdukteve.addEventListener("click", function (event) {
     if (event.target.classList.contains("butoni-shto")) {
         shtoNeShporte(Number(event.target.dataset.id));
     }
-});
-
-// Forma e kontaktit
-document.getElementById("formaKontaktit").addEventListener("submit", function (event) {
-    event.preventDefault();   // faqja nuk rifreskohet
-    document.getElementById("pergjigja").textContent = "Faleminderit! Mesazhi u pranua.";
-    event.target.reset();
 });
 
 

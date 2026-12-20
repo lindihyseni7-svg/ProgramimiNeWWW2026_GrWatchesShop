@@ -1,0 +1,56 @@
+/* =========================================================
+   WATCHES SHOP - KONTAKTI
+   Faqja e kontaktit (kontakti.html)
+   Ngjyrat kryesore: e zeze #111214, ari #b08d57, krem #f5f2ec
+   ========================================================= */
+
+/* =========================================
+   18. KONTAKTI
+   ========================================= */
+.kontakti {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 70px;
+}
+
+.kontakti-info p {
+    color: #4f535a;
+}
+
+.info-rreshti {
+    padding: 16px 0;
+    border-bottom: 1px solid #e6e2da;
+}
+
+.info-rreshti strong {
+    display: block;
+    color: #b08d57;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.kontakti-forma {
+    padding: 36px;
+    background: #f5f2ec;
+}
+
+.kontakti-forma .fusha {
+    margin-bottom: 14px;
+}
+
+.kontakti-forma textarea {
+    display: block;
+    width: 100%;
+    height: 140px;
+    margin-top: 6px;
+    padding: 12px;
+    border: 1px solid #e6e2da;
+}
+
+.pergjigja {
+    min-height: 22px;
+    margin: 10px 0 0 0;
+    color: #2e7d4f;
+    font-weight: 700;
+}

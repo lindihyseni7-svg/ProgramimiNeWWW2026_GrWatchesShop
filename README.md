@@ -19,19 +19,21 @@ Dyqan online për orë dore: 44 orë nga 26 marka botërore, me kërkim, filtra,
 ## Përmbajtja
 
 1. [Rreth aplikacionit](#rreth-aplikacionit)
-2. [Veçoritë](#veçoritë)
-3. [Teknologjitë](#teknologjitë)
-4. [Instalimi dhe nisja lokale](#instalimi-dhe-nisja-lokale)
-5. [Arkitektura](#arkitektura)
-6. [Struktura e skedarëve](#struktura-e-skedarëve)
-7. [Të dhënat](#të-dhënat)
-8. [Logjika kryesore](#logjika-kryesore)
-9. [DOM dhe React](#dom-dhe-react)
-10. [Dizajni](#dizajni)
-11. [UI/UX dhe aksesueshmëria](#uiux-dhe-aksesueshmëria)
-12. [Versionet e ardhshme](#versionet-e-ardhshme)
-13. [Burimet](#burimet)
-14. [Ekipi](#ekipi)
+2. [Tri funksionalitetet JavaScript](#tri-funksionalitetet-javascript)
+3. [Veçoritë](#veçoritë)
+4. [Teknologjitë](#teknologjitë)
+5. [Instalimi dhe nisja lokale](#instalimi-dhe-nisja-lokale)
+6. [Arkitektura](#arkitektura)
+7. [Struktura e skedarëve](#struktura-e-skedarëve)
+8. [Të dhënat](#të-dhënat)
+9. [Logjika kryesore](#logjika-kryesore)
+10. [DOM dhe React](#dom-dhe-react)
+11. [Dizajni](#dizajni)
+12. [UI/UX dhe aksesueshmëria](#uiux-dhe-aksesueshmëria)
+13. [Versionet e ardhshme](#versionet-e-ardhshme)
+14. [Burimet](#burimet)
+15. [Ekipi dhe ndarja e punës](#ekipi-dhe-ndarja-e-punës)
+16. [Përdorimi i AI-së](#përdorimi-i-ai-së)
 
 ---
 
@@ -39,15 +41,28 @@ Dyqan online për orë dore: 44 orë nga 26 marka botërore, me kërkim, filtra,
 
 Watches Shop është një dyqan online me **44 orë** nga **26 marka** (Rolex, Omega, Audemars Piguet, Seiko, Tissot, Apple etj.), të ndara në katër kategori: **Luksoze** (10), **Sportive** (9), **Klasike** (16) dhe **Smart** (9). 15 nga orët janë **të reja**.
 
-Aplikacioni ka tri faqe:
+**Qëllimi:** një katalog orësh ku vizitori kërkon, krahason dhe llogarit koston e blerjes. Është projekt akademik: porositë dhe mesazhet janë demonstrim, nuk dërgohen dhe nuk ruhen në server.
+
+Aplikacioni ka katër faqe:
 
 | Faqja | Qëllimi |
 | --- | --- |
-| `index.html` | Ballina: hero, shiriti i markave, kategoritë, koleksioni me filtra, ofertat, të rejat, rreth nesh, blogu, FAQ, kontakti |
+| `index.html` | Ballina: hero, shiriti i markave, kategoritë, koleksioni me filtra, ofertat, të rejat, rreth nesh, blogu, FAQ |
 | `ora.html?id=…` | Detajet e një ore: galeria, çmimi, stoku, specifikimet, dërgesa, orë të ngjashme |
 | `porosia.html` | Shporta dhe porosia: artikujt, totali, forma e dërgesës dhe konfirmimi |
+| `kontakti.html` | Të dhënat e dyqanit dhe forma e kontaktit |
 
 Aplikacioni është plotësisht **front-end**: të dhënat e orëve janë në `js/data.js`, kurse shporta ruhet në `localStorage` të shfletuesit, kështu që mbetet edhe pas rifreskimit të faqes.
+
+---
+
+## Tri funksionalitetet JavaScript
+
+| Kërkesa | Ku | Si punon |
+| --- | --- | --- |
+| **A. Kërkim dhe filtrim** | `js/ballina.js` | Kërkon sipas markës ose modelit dhe filtron sipas markës, kategorisë e çmimit. Kur nuk ka rezultate shfaqet një mesazh me butonin "Shfaq të gjitha orët", që i zbraz filtrat. |
+| **B. Formular interaktiv** | `js/kontakti.js` | Pas `trim()`, emri duhet të ketë të paktën 3 karaktere dhe mesazhi të paktën 10. Gabimi shfaqet nën fushë. Dërgimi ndalet me `preventDefault()` dhe shfaqet një përmbledhje që thotë se është demonstrim. |
+| **C. Llogaritës (shporta)** | `js/shporta.js`, `js/porosia.js` | Llogarit sasi × çmim, transportin dhe totalin. Sasia nuk e kalon stokun dhe totali përditësohet me + / − / Hiq. |
 
 ---
 
@@ -85,7 +100,7 @@ Nëse ora nuk është në stok, butoni i shportës fshihet dhe shfaqet linku **"
 - Në shportë, sasia ndryshohet me **+ / −** dhe artikulli hiqet me **Hiq**. Sasia nuk mund ta kalojë stokun.
 - Llogariten **nëntotali**, **transporti** (falas mbi €300, përndryshe €5) dhe **totali**.
 - Forma kërkon emrin, telefonin, email-in, qytetin, adresën dhe mënyrën e pagesës. Gabimi shfaqet nën fushën përkatëse.
-- Pas konfirmimit shfaqet një **numër porosie** (p.sh. `WS-48213`) dhe shporta zbrazet.
+- Pas konfirmimit shfaqet një **numër porosie** (p.sh. `WS-48213`), shënimi se është demonstrim dhe shporta zbrazet.
 - Shporta mbetet edhe pas rifreskimit të faqes, sepse ruhet në `localStorage`.
 
 ![Shporta dhe porosia](docs/screenshots/shporta.jpg)
@@ -93,7 +108,7 @@ Nëse ora nuk është në stok, butoni i shportës fshihet dhe shfaqet linku **"
 ### 4. Të tjera
 
 - **Të rejat** (React): orët e reja me butona për kategoritë, dhe linku "Shiko të rejat në koleksion".
-- **Këshilla** (React) për kujdesin e orës, **Rreth nesh**, **Shit orën tënde**, **Blog**, **FAQ** (me `<details>`, pa JavaScript) dhe **Kontakti**.
+- **Këshilla** (React) për kujdesin e orës, **Rreth nesh**, **Shit orën tënde**, **Blog**, **FAQ** (me `<details>`, pa JavaScript) dhe faqja **Kontakt** me formularin.
 - Shigjeta **↑** në footer të kthen në fillim. Është një link `<a href="#">`, pa JavaScript.
 - Në telefon, menyja hapet me butonin ☰.
 
@@ -109,7 +124,7 @@ Nëse ora nuk është në stok, butoni i shportës fshihet dhe shfaqet linku **"
 | **DOM API** | Krijimi i elementeve, eventet, ndryshimi i tekstit, klasave dhe stileve |
 | **localStorage** | Ruajtja e shportës |
 | **React 19** | Dy seksione në ballinë: "Të rejat" dhe "Këshilla" |
-| **Vite 7** | Serveri për zhvillim dhe ndërtimi (build) i tri faqeve |
+| **Vite 7** | Serveri për zhvillim dhe ndërtimi (build) i katër faqeve |
 
 ---
 
@@ -201,20 +216,23 @@ WatchesShop/
 ├── index.html            Ballina dhe koleksioni
 ├── ora.html              Faqja e detajeve (skeleti HTML)
 ├── porosia.html          Shporta dhe porosia
+├── kontakti.html         Kontakti dhe formulari
 ├── css/                  Dizajni, i ndarë sipas faqeve
 │   ├── baza.css          E përbashkët: baza, butonat, header, fushat e formave, footer, njoftimi
 │   ├── karta.css         Karta e orës (koleksioni, të rejat, të ngjashmet)
 │   ├── ballina.css       Seksionet e ballinës (hero, markat, kategoritë, koleksioni, FAQ…)
 │   ├── ora.css           Faqja e detajeve
 │   ├── shporta.css       Faqja e shportës dhe porosisë
+│   ├── kontakti.css      Faqja e kontaktit
 │   └── responsive.css    Pamja për laptop të vogël, tablet dhe telefon (ngarkohet e fundit)
 ├── js/                   JavaScript me DOM
 │   ├── data.js           VETËM të dhënat: 44 orët, kategoritë, këshillat
-│   ├── logic.js          gjejOren, cmimiFinal, formatoCmimin, yjet, krijoKarten
+│   ├── logic.js          gjejOren, cmimiFinal, formatoCmimin, yjet, krijoKarten, kontrolloFushen
 │   ├── shporta.js        Shporta, numri në header, njoftimi, menyja (në të gjitha faqet)
-│   ├── ballina.js        Koleksioni: kërkimi, filtrat, renditja, "Shfaq më shumë", kontakti
+│   ├── ballina.js        Koleksioni: kërkimi, filtrat, renditja, "Shfaq më shumë"
 │   ├── ora.js            Faqja e detajeve: informatat, galeria, orë të ngjashme
-│   └── porosia.js        Shporta, kontrolli i formës, konfirmimi
+│   ├── porosia.js        Shporta, kontrolli i formës, konfirmimi
+│   └── kontakti.js       Kontrolli i formës së kontaktit, përmbledhja
 ├── src/                  React (dy seksione në ballinë)
 │   ├── main.jsx          Nis React-in te <div id="root">
 │   ├── App.jsx           "Të rejat" (state: kategoria) + "Këshilla"
@@ -223,7 +241,7 @@ WatchesShop/
 │   └── Keshilla.jsx      Një këshillë
 ├── public/               Fotot lokale, favicon dhe foto rezervë
 ├── docs/screenshots/     Fotot për këtë README
-├── vite.config.js        I tregon Vite-it tri faqet HTML
+├── vite.config.js        I tregon Vite-it katër faqet HTML
 └── package.json          Varësitë (React, Vite) dhe komandat
 ```
 
@@ -234,6 +252,7 @@ WatchesShop/
 | `index.html` | baza, karta, ballina, responsive |
 | `ora.html` | baza, karta, ora, responsive |
 | `porosia.html` | baza, shporta, responsive |
+| `kontakti.html` | baza, kontakti, responsive |
 
 ---
 
@@ -272,6 +291,7 @@ WatchesShop/
 | `formatoCmimin(n)` | Tekst si `€1,530` |
 | `yjet(v)` | Yjet, p.sh. `★★★★☆` |
 | `krijoKarten(ora)` | Elementin `<article>` të kartës, gati për `appendChild` |
+| `kontrolloFushen(id, eshteMire, mesazhi)` | `eshteMire`; shfaq ose fsheh gabimin nën fushë |
 
 ### localStorage
 
@@ -290,7 +310,7 @@ Ruhet vetëm **ID-ja dhe sasia**, jo e gjithë ora. Çmimi lexohet gjithmonë ng
 1. `merrOretEFiltruara()` kalon nëpër orët me një unazë `for`. Për çdo orë, variabla `shtohet` fillon `true` dhe bëhet `false` sapo ora nuk përputhet me një filtër (teksti, marka, kategoria, çmimi, të rejat).
 2. Rezultati renditet me `sort()` kur është zgjedhur renditja.
 3. `shfaqOret()` zbraz listën dhe shton vetëm `saShfaqen` karta (12, pastaj 24, 36…).
-4. Përditësohen teksti "X orë u gjetën" dhe butoni "Shfaq më shumë" (fshihet kur janë shfaqur të gjitha).
+4. Përditësohen teksti "X orë u gjetën" dhe butoni "Shfaq më shumë" (fshihet kur janë shfaqur të gjitha). Kur nuk ka rezultate, shfaqet mesazhi me butonin "Shfaq të gjitha orët".
 
 Butonat "+ Shportë" të të gjitha kartave dëgjohen me **një event** te lista (event delegation): nga `data-id` kuptohet cila orë u klikua.
 
@@ -316,7 +336,7 @@ shtoNeShporte(id)
 ### 4. Shporta dhe porosia (`js/porosia.js`)
 
 - `shfaqShporten()` vizaton artikujt dhe totalet. Butonat **+ / − / Hiq** dallohen me `data-veprimi`.
-- Çdo fushë e formës kontrollohet me funksionin `kontrolloFushen(id, eshteMire, mesazhi)`, i cili e shfaq ose e fsheh gabimin nën fushë:
+- Çdo fushë e formës kontrollohet me funksionin `kontrolloFushen(id, eshteMire, mesazhi)` nga `js/logic.js`, i cili e shfaq ose e fsheh gabimin nën fushë:
 
 | Fusha | Rregulli |
 | --- | --- |
@@ -341,6 +361,7 @@ shtoNeShporte(id)
 | `js/ora.js` | `URLSearchParams`, `textContent`, `innerHTML`, `style.display` |
 | `js/shporta.js` | `localStorage`, `JSON.stringify` / `JSON.parse`, `classList`, `setTimeout` |
 | `js/porosia.js` | Eventi `submit`, `preventDefault()`, `dataset`, kontrolli i fushave |
+| `js/kontakti.js` | Eventi `submit`, `preventDefault()`, `trim()` |
 
 ### React
 
@@ -395,12 +416,12 @@ Ndërfaqja është ndërtuar sipas parimeve të njohura të përdorshmërisë (h
 | Parimi | Si zbatohet |
 | --- | --- |
 | **Hierarkia vizuale** | Një titull i madh për çdo seksion, një buton kryesor (i zi ose i artë) për veprimin më të rëndësishëm, çmimi me shkronja të trasha. |
-| **Konsistenca** | E njëjta kartë, i njëjti header, footer dhe butona në të tri faqet. Të njëjtat ngjyra dhe fonte kudo. |
+| **Konsistenca** | E njëjta kartë, i njëjti header, footer dhe butona në të gjitha faqet. Të njëjtat ngjyra dhe fonte kudo. |
 | **Përgjigje për çdo veprim** | Njoftim (toast) kur shtohet një orë, numri i shportës ndryshon menjëherë, "X orë u gjetën" ndryshon gjatë filtrimit. |
 | **Parandalimi i gabimeve** | Sasia nuk e kalon stokun, butoni çaktivizohet për orët pa stok, fushat e formës kontrollohen para dërgimit. |
 | **Mesazhe të qarta gabimi** | Gabimi shfaqet nën fushën përkatëse, me tekst që thotë çfarë duhet bërë ("Zgjidh qytetin."). |
 | **Orientimi** | Header-i qëndron lart gjatë lëvizjes (sticky), "Ballina / Koleksioni / Klasike" tregon ku ndodhet përdoruesi, titulli i skedës ndryshon sipas orës. |
-| **Gjendje bosh** | "Shporta është bosh" dhe "Ora nuk u gjet", secila me link për të vazhduar. |
+| **Gjendje bosh** | "Shporta është bosh", "Ora nuk u gjet" dhe "Nuk u gjet asnjë orë", secila me link ose buton për të vazhduar. |
 | **Thjeshtësia** | Vetëm veçoritë që i duhen një blerësi; asnjë dritare që hapet vetë dhe asnjë animacion që shpërqendron. |
 
 ### Aksesueshmëria
@@ -413,7 +434,7 @@ Ndërfaqja është ndërtuar sipas parimeve të njohura të përdorshmërisë (h
 | Kontrasti, ari `#b08d57` mbi të zezë | **6.1 : 1** |
 | Kontrasti, teksti `#dcd8d0` në seksionet e errëta | **13.2 : 1** |
 | Fotot | Çdo `<img>` ka tekst `alt` |
-| Format | Çdo fushë ka `<label>` ose `aria-label` (forma e kontaktit) |
+| Format | Çdo fushë ka `<label>`; në formularët etiketa lidhet me `for`/`id` |
 | Tastiera | Linqet dhe butonat marrin kornizë ari kur zgjidhen me Tab (`:focus-visible`) |
 | Butonat me ikonë | ☰ ka `aria-label`, ↑ ka `title` |
 
@@ -439,7 +460,8 @@ Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk 
 
 ## Burimet
 
-- **Fotot:** një pjesë e fotove të orëve janë lokale (`public/images`), kurse të tjerat janë nga [Unsplash](https://unsplash.com) dhe përdoren sipas [licencës së Unsplash](https://unsplash.com/license). Të drejtat u takojnë fotografëve të tyre.
+- **Fotot lokale** (`public/images`): **[PLOTËSO: për çdo foto burimi, autori dhe licenca; për fotot vetjake shkruani "krijuar nga grupi"]**
+- **Fotot e tjera** janë nga [Unsplash](https://unsplash.com) dhe përdoren sipas [licencës së Unsplash](https://unsplash.com/license). Të drejtat u takojnë fotografëve të tyre.
 - **Fontet:** [Google Fonts](https://fonts.google.com) (Playfair Display, Manrope).
 - **Dokumentacioni:** [MDN Web Docs](https://developer.mozilla.org), [react.dev](https://react.dev), [vite.dev](https://vite.dev).
 - **Vegla:** [Node.js](https://nodejs.org) dhe npm, [Vite](https://vite.dev).
@@ -447,8 +469,20 @@ Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk 
 
 ---
 
-## Ekipi
+## Ekipi dhe ndarja e punës
 
-- Arlind Hyseni
-- Enis Kraja
-- Nart Grapci
+| Anëtari | Puna e bërë | Commit-et (SHA) |
+| --- | --- | --- |
+| Arlind Hyseni | [PLOTËSO] | [PLOTËSO] |
+| Enis Kraja | [PLOTËSO] | [PLOTËSO] |
+| Nart Grapci | [PLOTËSO] | [PLOTËSO] |
+| Punë e përbashkët | [PLOTËSO] | [PLOTËSO] |
+
+---
+
+## Përdorimi i AI-së
+
+| Mjeti | Pjesët ku është përdorur | Çfarë kemi verifikuar ose ndryshuar |
+| --- | --- | --- |
+| Claude Code (Anthropic) | Kontrolli i projektit sipas kërkesave; `kontakti.html`, `css/kontakti.css`, `js/kontakti.js`; mesazhi pa rezultate dhe butoni "Shfaq të gjitha orët"; filtrat në telefon; atributet e formularit të porosisë; tekstet "demonstrim"; përditësimi i këtij README | [PLOTËSO] |
+| [PLOTËSO ose fshije: mjete të tjera] | [PLOTËSO] | [PLOTËSO] |

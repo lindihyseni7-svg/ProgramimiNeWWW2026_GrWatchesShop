@@ -661,59 +661,6 @@
     padding: 0 22px 20px 22px;
 }
 
-/* =========================================
-   18. KONTAKTI
-   ========================================= */
-.kontakti {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr;
-    gap: 70px;
-}
-
-.kontakti-info p {
-    color: #4f535a;
-}
-
-.info-rreshti {
-    padding: 16px 0;
-    border-bottom: 1px solid #e6e2da;
-}
-
-.info-rreshti strong {
-    display: block;
-    color: #b08d57;
-    font-size: 12px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-}
-
-.kontakti-forma {
-    padding: 36px;
-    background: #f5f2ec;
-}
-
-.kontakti-forma input,
-.kontakti-forma select,
-.kontakti-forma textarea {
-    display: block;
-    width: 100%;
-    margin-bottom: 14px;
-    padding: 14px;
-    border: 1px solid #e6e2da;
-    background: white;
-}
-
-.kontakti-forma textarea {
-    height: 140px;
-}
-
-.pergjigja {
-    min-height: 22px;
-    margin: 10px 0 0 0;
-    color: #2e7d4f;
-    font-weight: 700;
-}
-
 /* Foto e gjere ku pjesa e rendesishme eshte majtas */
 .postimi img.foto-majtas {
     object-position: left center;

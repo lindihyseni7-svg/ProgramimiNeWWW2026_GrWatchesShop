@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | Watches Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="css/baza.css">
+    <link rel="stylesheet" href="css/kontakti.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- SHIRITI LART -->
+    <div class="shiriti-lart">
+        <p>Transport falas per porosi mbi €300 · Kthim brenda 14 diteve · Garanci 2 vjet</p>
+    </div>
+
+    <!-- KREU: logo, menu, favoritet dhe shporta -->
+    <header class="kreu">
+        <div class="kontejner navigimi">
+            <a class="logo" href="index.html"><span>W</span> WATCHES <small>PRISHTINA</small></a>
+
+            <nav class="menu" id="menu">
+                <a href="index.html#home">Ballina</a>
+                <a href="index.html#koleksioni">Koleksioni</a>
+                <a href="index.html#terejat">Te rejat</a>
+                <a href="index.html#rrethnesh">Rreth nesh</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#faq">FAQ</a>
+                <a href="kontakti.html">Kontakt</a>
+            </nav>
+
+            <div class="veprimet">
+                <a class="butoni-shporte" href="porosia.html">
+                    Shporta <span class="numri" id="numriShportes">0</span>
+                </a>
+                <button class="menu-butoni" id="menuButoni" aria-label="Menuja">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="kontakti kontejner seksion">
+            <div class="kontakti-info">
+                <p class="titull-i-vogel">Kontakt</p>
+                <h1 class="titulli-faqes">Ke nje pyetje?</h1>
+                <p>Na shkruaj ose na viziton ne dyqan. Pergjigjemi brenda dites.</p>
+
+                <div class="info-rreshti">
+                    <strong>Adresa</strong>
+                    <span>Rruga Nene Tereza 12, Prishtine</span>
+                </div>
+                <div class="info-rreshti">
+                    <strong>Telefoni</strong>
+                    <span>+383 44 123 456</span>
+                </div>
+                <div class="info-rreshti">
+                    <strong>Email</strong>
+                    <span>info@watchesshop.test</span>
+                </div>
+                <div class="info-rreshti">
+                    <strong>Orari</strong>
+                    <span>E hene - E shtune, 09:00 - 20:00</span>
+                </div>
+            </div>
+
+            <form id="formaKontaktit" class="kontakti-forma">
+                <h2>Na shkruaj</h2>
+                <label class="fusha" for="emri">Emri dhe mbiemri
+                    <input id="emri" name="emri" type="text" required>
+                    <small class="gabimi"></small>
+                </label>
+                <label class="fusha" for="email">Email
+                    <input id="email" name="email" type="email" placeholder="emri@shembull.com" required>
+                </label>
+                <label class="fusha" for="tema">Tema e mesazhit
+                    <select id="tema" name="tema" required>
+                        <option value="">Zgjidh temen</option>
+                        <option>Pyetje per nje ore</option>
+                        <option>Porosia ime</option>
+                        <option>Servis dhe riparim</option>
+                        <option>Shit oren tende</option>
+                    </select>
+                </label>
+                <label class="fusha" for="mesazhi">Mesazhi
+                    <textarea id="mesazhi" name="mesazhi" required></textarea>
+                    <small class="gabimi"></small>
+                </label>
+                <button class="butoni-kryesor" type="submit">Dergo mesazhin</button>
+                <p class="pergjigja" id="pergjigja" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="kontejner footer-kolonat">
+            <div>
+                <a class="logo" href="index.html"><span>W</span> WATCHES <small>PRISHTINA</small></a>
+                <p>Koha e mire nuk matet vetem. Ajo zgjidhet me kujdes.</p>
+                <p>Rruga Nene Tereza 12, Prishtine<br>+383 44 123 456</p>
+            </div>
+
+            <div>
+                <h3>Dyqani</h3>
+                <a href="index.html#koleksioni">Koleksioni</a>
+                <a href="index.html#terejat">Te rejat</a>
+                
+                <a href="porosia.html">Porosia</a>
+                <a href="index.html#shitoren">Shit oren tende</a>
+            </div>
+
+            <div>
+                <h3>Informacion</h3>
+                <a href="index.html#rrethnesh">Rreth nesh</a>
+                <a href="index.html#artikulli">Udhezues</a>
+                <a href="index.html#blog">Blog</a>
+                <a href="index.html#faq">Pyetje te shpeshta</a>
+                <a href="kontakti.html">Kontakt</a>
+            </div>
+
+            <div>
+                <h3>Grupi</h3>
+                <p>Arlind Hyseni</p>
+                <p>Enis Kraja</p>
+                <p>Nart Grapci</p>
+            </div>
+        </div>
+
+        <div class="kontejner footer-teksti">
+            <p>&copy; 2026 Watches Shop · Pagesa ne dorezim · Garanci 2 vjet</p>
+            <a class="butoni-lart" href="#" title="Kthehu lart">↑</a>
+            <p>Projekt akademik: HTML5, CSS3, JavaScript dhe React</p>
+        </div>
+    </footer>
+
+    <!-- SHPORTA: paneli qe hapet nga e djathta -->
+    <!-- NJOFTIMI -->
+    <div class="njoftimi" id="njoftimi"></div>
+
+    <!-- Forma e kontaktit (DOM) -->
+    <script type="module" src="/js/kontakti.js"></script>
+</body>
+</html>

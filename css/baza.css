@@ -62,6 +62,10 @@ h3 {
     font-size: 20px;
 }
 
+.titulli-faqes {
+    font-size: 46px;
+}
+
 /* Ky "kontejner" e mban permbajtjen ne mes te faqes */
 .kontejner {
     width: 1200px;
@@ -342,6 +346,20 @@ button:focus-visible {
 .fusha select:focus {
     outline: none;
     border-color: #b08d57;
+}
+
+.fusha .gabim {
+    border-color: #b6402f !important;
+}
+
+.gabimi {
+    display: block;
+    min-height: 16px;
+    margin-top: 4px;
+    color: #b6402f;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
 }
 
 .kutia {

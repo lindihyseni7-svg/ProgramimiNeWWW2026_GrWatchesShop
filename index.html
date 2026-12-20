@@ -32,7 +32,7 @@
                 <a href="index.html#rrethnesh">Rreth nesh</a>
                 <a href="index.html#blog">Blog</a>
                 <a href="index.html#faq">FAQ</a>
-                <a href="index.html#kontakt">Kontakt</a>
+                <a href="kontakti.html">Kontakt</a>
             </nav>
 
             <div class="veprimet">
@@ -176,7 +176,13 @@
                     </div>
                 </div>
 
-                <p class="teksti-rezultatit" id="tekstiRezultatit"></p>
+                <p class="teksti-rezultatit" id="tekstiRezultatit" role="status"></p>
+
+                <!-- Shfaqet vetem kur filtrat nuk gjejne asnje ore -->
+                <div class="bosh" id="paRezultate">
+                    <p>Nuk u gjet asnje ore me keta filtra.</p>
+                    <button class="butoni-kryesor" id="butoniPastro" type="button">Shfaq te gjitha oret</button>
+                </div>
 
                 <div class="produktet" id="listaProdukteve"></div>
 
@@ -223,7 +229,7 @@
                         <li>Dore mesatare: kase 40 - 42 mm</li>
                         <li>Dore e trashe: kase 43 mm e lart</li>
                     </ul>
-                    <a class="lidhja" href="#kontakt">Na kontakto per keshille →</a>
+                    <a class="lidhja" href="kontakti.html">Na kontakto per keshille →</a>
                 </div>
             </div>
         </section>
@@ -317,7 +323,7 @@
                         <li><strong>Oferta</strong> - vendimi mbetet gjithmone i yti.</li>
                     </ol>
 
-                    <a class="butoni-kryesor butoni-ari" href="#kontakt">Kerko vleresim</a>
+                    <a class="butoni-kryesor butoni-ari" href="kontakti.html">Kerko vleresim</a>
                 </div>
                 <img src="images/release-watch-cutout.webp" alt="Ore me fushe blu">
             </div>
@@ -376,7 +382,7 @@
                 <div>
                     <p class="titull-i-vogel">FAQ</p>
                     <h2>Pyetje te shpeshta</h2>
-                    <p>Nuk e gjete pergjigjen? Na shkruaj te forma e kontaktit.</p>
+                    <p>Nuk e gjete pergjigjen? Na shkruaj te <a href="kontakti.html">forma e kontaktit</a>.</p>
                 </div>
 
                 <div class="faq-lista">
@@ -409,46 +415,6 @@
         </section>
 
 
-        <!-- KONTAKTI -->
-        <section class="kontakti kontejner seksion" id="kontakt">
-            <div class="kontakti-info">
-                <p class="titull-i-vogel">Kontakt</p>
-                <h2>Ke nje pyetje?</h2>
-                <p>Na shkruaj ose na viziton ne dyqan. Pergjigjemi brenda dites.</p>
-
-                <div class="info-rreshti">
-                    <strong>Adresa</strong>
-                    <span>Rruga Nene Tereza 12, Prishtine</span>
-                </div>
-                <div class="info-rreshti">
-                    <strong>Telefoni</strong>
-                    <span>+383 44 123 456</span>
-                </div>
-                <div class="info-rreshti">
-                    <strong>Email</strong>
-                    <span>info@watchesshop.test</span>
-                </div>
-                <div class="info-rreshti">
-                    <strong>Orari</strong>
-                    <span>E hene - E shtune, 09:00 - 20:00</span>
-                </div>
-            </div>
-
-            <form id="formaKontaktit" class="kontakti-forma">
-                <input id="emriInput" type="text" placeholder="Emri dhe mbiemri" aria-label="Emri dhe mbiemri" required>
-                <input type="email" placeholder="Email" aria-label="Email" required>
-                <select aria-label="Tema e mesazhit">
-                    <option>Pyetje per nje ore</option>
-                    <option>Porosia ime</option>
-                    <option>Servis dhe riparim</option>
-                    <option>Shit oren tende</option>
-                </select>
-                <textarea placeholder="Mesazhi yt" aria-label="Mesazhi" required></textarea>
-                <button class="butoni-kryesor" type="submit">Dergo mesazhin</button>
-                <p class="pergjigja" id="pergjigja"></p>
-            </form>
-        </section>
-
     </main>
 
     <!-- FOOTER -->
@@ -475,7 +441,7 @@
                 <a href="index.html#artikulli">Udhezues</a>
                 <a href="index.html#blog">Blog</a>
                 <a href="index.html#faq">Pyetje te shpeshta</a>
-                <a href="index.html#kontakt">Kontakt</a>
+                <a href="kontakti.html">Kontakt</a>
             </div>
 
             <div>

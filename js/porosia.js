@@ -3,7 +3,7 @@
 // 1. Shfaq oret ne shporte (me +, - dhe Hiq)
 // 2. Kontrollon formen dhe konfirmon porosine
 // =====================================================
-import { gjejOren, cmimiFinal, formatoCmimin } from "./logic.js";
+import { gjejOren, cmimiFinal, formatoCmimin, kontrolloFushen } from "./logic.js";
 import { merrShporten, ruajShporten, llogaritShporten } from "./shporta.js";
 
 const listaShportes = document.getElementById("listaShportes");
@@ -82,21 +82,6 @@ listaShportes.addEventListener("click", function (event) {
 
 
 // 2. FORMA E POROSISE
-// Shfaq gabimin poshte fushes; kthen true nese fusha eshte ne rregull
-function kontrolloFushen(idFusha, eshteMire, mesazhi) {
-    const fusha = document.getElementById(idFusha);
-    const gabimi = fusha.parentElement.querySelector(".gabimi");
-
-    if (eshteMire) {
-        gabimi.textContent = "";
-        fusha.classList.remove("gabim");
-    } else {
-        gabimi.textContent = mesazhi;
-        fusha.classList.add("gabim");
-    }
-    return eshteMire;
-}
-
 document.getElementById("formaPorosise").addEventListener("submit", function (event) {
     event.preventDefault();   // faqja nuk rifreskohet
 
@@ -117,11 +102,11 @@ document.getElementById("formaPorosise").addEventListener("submit", function (ev
         return;
     }
 
-    // Porosia u pranua: shfaqim konfirmimin dhe zbrazim shporten
+    // Te dhenat jane ne rregull: shfaqim konfirmimin dhe zbrazim shporten
     const totali = llogaritShporten().totali;
     document.getElementById("numriPorosise").textContent = "WS-" + Math.floor(10000 + Math.random() * 90000);
     document.getElementById("tekstiKonfirmimit").textContent =
-        emri + ", porosia prej " + formatoCmimin(totali) + " do te dergohet ne " + qyteti + " per 1 deri ne 3 dite pune.";
+        emri + ", porosia prej " + formatoCmimin(totali) + " per " + qyteti + " u plotesua me sukses. Ky eshte demonstrim: porosia nuk u dergua dhe nuk u ruajt askund.";
 
     ruajShporten([]);
     document.getElementById("porosiaGrid").style.display = "none";
