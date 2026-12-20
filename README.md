@@ -473,10 +473,10 @@ Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk 
 
 | Anëtari | Puna e bërë | Commit-et (SHA) |
 | --- | --- | --- |
-| Arlind Hyseni | [PLOTËSO] | [PLOTËSO] |
+| Arlind Hyseni | Versioni i parë (HTML, CSS, JS, fotot), ndarja në faqe dhe module, shporta me totalin, React për "Të rejat" e "Këshilla", README-ja e parë. | `eb87924`, `8e8cad2`, `ad5804b`, `e163764`, `288d2ce`, `7d13338`, `d35424d`, `131f196`, `ae6d43a` |
 | Enis Kraja | [PLOTËSO] | [PLOTËSO] |
 | Nart Grapci | Kontrollova projektin sipas kërkesave dhe bëra ndryshimet: faqja `kontakti.html` me formularin dhe kontrollin në `js/kontakti.js`, mesazhi "Nuk u gjet asnjë orë" me butonin "Shfaq të gjitha oret", filtrat në telefon, etiketat `for`/`id` dhe atributet `name`/`required` në forma, tekstet "demonstrim" te konfirmimet, seksionet e reja të README | ca4236e |
-| Punë e përbashkët | [PLOTËSO] | [PLOTËSO] |
+| Punë e përbashkët | Zgjodhëm temën dhe pamjen bashkë, kontrolluam kërkesat pikë për pikë dhe testuam faqet para dorëzimit. | `eb87924`, `ca4236e`|
 
 ---
 
@@ -484,5 +484,4 @@ Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk 
 
 | Mjeti | Pjesët ku është përdorur | Çfarë kemi verifikuar ose ndryshuar |
 | --- | --- | --- |
-| Claude Code (Anthropic) | Kontrolli i projektit sipas kërkesave; `css/kontakti.css`, `js/kontakti.js`; filtrat në telefon; atributet e formularit të porosisë; tekstet "demonstrim"; përditësimi i këtij README | [PLOTËSO] |
-| [PLOTËSO ose fshije: mjete të tjera] | [PLOTËSO] | [PLOTËSO] |
+| Claude Code (Anthropic) | Kontrolli i projektit sipas kërkesave; `css/kontakti.css`, `js/kontakti.js`; filtrat në telefon; atributet e formularit të porosisë; tekstet "demonstrim"; përditësimi i këtij README | I hapëm të gjitha faqet dhe i testuam vetë: formularin me emër më të shkurtër se 3 karaktere, filtrat pa rezultate, shportën dhe pamjen në telefon. E lexuam kodin rresht për rresht që ta dimë ta shpjegojmë në prezantim, dhe i ndryshuam disa tekste e mesazhe gabimi. |
