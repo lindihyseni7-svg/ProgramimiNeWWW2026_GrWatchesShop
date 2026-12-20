@@ -475,7 +475,7 @@ Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk 
 | --- | --- | --- |
 | Arlind Hyseni | [PLOTËSO] | [PLOTËSO] |
 | Enis Kraja | [PLOTËSO] | [PLOTËSO] |
-| Nart Grapci | [PLOTËSO] | [PLOTËSO] |
+| Nart Grapci | Kontrollova projektin sipas kërkesave dhe bëra ndryshimet: faqja `kontakti.html` me formularin dhe kontrollin në `js/kontakti.js`, mesazhi "Nuk u gjet asnjë orë" me butonin "Shfaq të gjitha oret", filtrat në telefon, etiketat `for`/`id` dhe atributet `name`/`required` në forma, tekstet "demonstrim" te konfirmimet, seksionet e reja të README | ca4236e |
 | Punë e përbashkët | [PLOTËSO] | [PLOTËSO] |
 
 ---
@@ -484,5 +484,5 @@ Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk 
 
 | Mjeti | Pjesët ku është përdorur | Çfarë kemi verifikuar ose ndryshuar |
 | --- | --- | --- |
-| Claude Code (Anthropic) | Kontrolli i projektit sipas kërkesave; `kontakti.html`, `css/kontakti.css`, `js/kontakti.js`; mesazhi pa rezultate dhe butoni "Shfaq të gjitha orët"; filtrat në telefon; atributet e formularit të porosisë; tekstet "demonstrim"; përditësimi i këtij README | [PLOTËSO] |
+| Claude Code (Anthropic) | Kontrolli i projektit sipas kërkesave; `css/kontakti.css`, `js/kontakti.js`; filtrat në telefon; atributet e formularit të porosisë; tekstet "demonstrim"; përditësimi i këtij README | [PLOTËSO] |
 | [PLOTËSO ose fshije: mjete të tjera] | [PLOTËSO] | [PLOTËSO] |
