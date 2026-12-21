@@ -120,7 +120,7 @@ Nëse ora nuk është në stok, butoni i shportës fshihet dhe shfaqet linku **"
 | Teknologjia | Ku përdoret |
 | --- | --- |
 | **HTML5** | Struktura e faqeve me elemente semantike (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `details`) |
-| **CSS3** | Dizajni në folderin `css/`: Flexbox, Grid, `transition`, `transform`, një `@keyframes`, media queries |
+| **CSS3** | Dizajni në folderin `public/css/`: Flexbox, Grid, `transition`, `transform`, një `@keyframes`, media queries |
 | **JavaScript (ES modules)** | Koleksioni, filtrat, faqja e detajeve, shporta, porosia |
 | **DOM API** | Krijimi i elementeve, eventet, ndryshimi i tekstit, klasave dhe stileve |
 | **localStorage** | Ruajtja e shportës |
@@ -179,7 +179,7 @@ flowchart TB
 **Parimet:**
 
 1. **Të dhënat të ndara nga logjika.** `js/data.js` ka vetëm të dhëna, pa asnjë funksion. Funksionet që punojnë me to janë te `js/logic.js`. Asnjë orë nuk është e shkruar në HTML.
-2. **Kodi i përbashkët shkruhet një herë.** `js/shporta.js` përfshihet në të tri faqet. `krijoKarten()` krijon kartën e orës si për ballinën, ashtu edhe për "Mund të të pëlqejnë". `css/baza.css` ka stilet që i përdorin të gjitha faqet.
+2. **Kodi i përbashkët shkruhet një herë.** `js/shporta.js` përfshihet në të tri faqet. `krijoKarten()` krijon kartën e orës si për ballinën, ashtu edhe për "Mund të të pëlqejnë". `public/css/baza.css` ka stilet që i përdorin të gjitha faqet.
 3. **HTML jep strukturën, JavaScript e mbush.** P.sh. `ora.html` ka skeletin e faqes, kurse `js/ora.js` vetëm vendos të dhënat e orës së zgjedhur.
 4. **Çfarë mund të bëhet me CSS, bëhet me CSS.** Foto e dytë në hover, shigjeta ↑, FAQ dhe shiriti i markave nuk kanë asnjë rresht JavaScript.
 5. **React vetëm aty ku ka kuptim.** Dy seksione në ballinë janë komponente React (`<div id="root">`). Pjesa tjetër është JavaScript me DOM.
@@ -218,14 +218,6 @@ WatchesShop/
 ├── ora.html              Faqja e detajeve (skeleti HTML)
 ├── porosia.html          Shporta dhe porosia
 ├── kontakti.html         Kontakti dhe formulari
-├── css/                  Dizajni, i ndarë sipas faqeve
-│   ├── baza.css          E përbashkët: baza, butonat, header, fushat e formave, footer, njoftimi
-│   ├── karta.css         Karta e orës (koleksioni, të rejat, të ngjashmet)
-│   ├── ballina.css       Seksionet e ballinës (hero, markat, kategoritë, koleksioni, FAQ…)
-│   ├── ora.css           Faqja e detajeve
-│   ├── shporta.css       Faqja e shportës dhe porosisë
-│   ├── kontakti.css      Faqja e kontaktit
-│   └── responsive.css    Pamja për laptop të vogël, tablet dhe telefon (ngarkohet e fundit)
 ├── js/                   JavaScript me DOM
 │   ├── data.js           VETËM të dhënat: 44 orët, kategoritë, këshillat
 │   ├── logic.js          gjejOren, cmimiFinal, formatoCmimin, yjet, krijoKarten, kontrolloFushen
@@ -240,7 +232,16 @@ WatchesShop/
 │   ├── FilterBar.jsx     Butonat e kategorive
 │   ├── OraCard.jsx       Karta e orës në React
 │   └── Keshilla.jsx      Një këshillë
-├── public/               Fotot lokale, favicon dhe foto rezervë
+├── public/               Skedarët që kopjohen pa ndryshim në versionin final
+│   ├── css/              Dizajni, i ndarë sipas faqeve
+│   │   ├── baza.css          E përbashkët: baza, butonat, header, fushat e formave, footer, njoftimi
+│   │   ├── karta.css         Karta e orës (koleksioni, të rejat, të ngjashmet)
+│   │   ├── ballina.css       Seksionet e ballinës (hero, markat, kategoritë, koleksioni, FAQ…)
+│   │   ├── ora.css           Faqja e detajeve
+│   │   ├── shporta.css       Faqja e shportës dhe porosisë
+│   │   ├── kontakti.css      Faqja e kontaktit
+│   │   └── responsive.css    Pamja për laptop të vogël, tablet dhe telefon (ngarkohet e fundit)
+│   └── images/, favicon  Fotot lokale, foto rezervë dhe favicon
 ├── docs/screenshots/     Fotot për këtë README
 ├── vite.config.js        I tregon Vite-it katër faqet HTML
 └── package.json          Varësitë (React, Vite) dhe komandat
@@ -486,10 +487,10 @@ Faqet i kam testuar vetë në shfletues (F12, pastaj ikona e telefonit për madh
 
 | Anëtari | Puna e bërë | Commit-et (SHA) |
 | --- | --- | --- |
-| Arlind Hyseni | Versioni i parë (HTML, CSS, JS, fotot), ndarja në faqe dhe module, shporta me totalin, React për "Të rejat" e "Këshilla", README-ja e parë. | `eb87924`, `8e8cad2`, `ad5804b`, `e163764`, `288d2ce`, `7d13338`, `d35424d`, `131f196`, `ae6d43a` |
-| Enis Kraja | Fokusi i dukshëm me Tab te fushat e formave; galeria e orës me butona që punon me tastierë dhe alt me emrin e orës; numëruesi i karaktereve te forma e kontaktit; burimet e fotove dhe seksioni i testimit (360 px, 1000 px, Tab) te README. | `f29f2de`, `c441874`, `c42dfa6`, `2adad5d` |
-| Nart Grapci | Kontrollova projektin sipas kërkesave dhe bëra ndryshimet: faqja `kontakti.html` me formularin dhe kontrollin në `js/kontakti.js`, mesazhi "Nuk u gjet asnjë orë" me butonin "Shfaq të gjitha oret", filtrat në telefon, etiketat `for`/`id` dhe atributet `name`/`required` në forma, tekstet "demonstrim" te konfirmimet, seksionet e reja të README | ca4236e |
-| Punë e përbashkët | Zgjodhëm temën dhe pamjen bashkë, kontrolluam kërkesat pikë për pikë dhe testuam faqet para dorëzimit. | `eb87924`, `ca4236e`|
+| Arlind Hyseni | Versioni i parë pa React (HTML, CSS, JS dhe fotot e orëve). Shtimi i React-it për "Të rejat" dhe "Këshilla". Ndarja e projektit në faqe (`ora.html`, `porosia.html`), e JS-së në module (`data.js`, `logic.js`, `shporta.js`, `ora.js`, `porosia.js`) dhe e CSS-së sipas faqeve. Shporta me `localStorage` dhe llogaritja e totalit. | `eb87924`, `8e8cad2`, `ad5804b`, `e163764`, `288d2ce` |
+| Nart Grapci | Faqja `kontakti.html` me formularin dhe kontrollin në `js/kontakti.js`; mesazhi "Nuk u gjet asnjë orë" me butonin "Shfaq të gjitha orët"; filtrat në telefon; etiketat `for`/`id` dhe atributet `name`/`required` në forma; tekstet "demonstrim" te konfirmimet; seksionet e reja të README. | `ca4236e`, `0130baf` |
+| Enis Kraja | Fokusi i dukshëm me Tab te fushat e formave; galeria e orës me butona që punon me tastierë dhe alt me emrin e orës; numëruesi i karaktereve te forma e kontaktit; burimet e fotove dhe seksioni i testimit (360 px, 1000 px, Tab) te README. | `f29f2de`, `c441874`, `c42dfa6`, `2adad5d`, `2406eb2` |
+| Punë e përbashkët | Zgjodhëm temën dhe pamjen bashkë, kontrolluam kërkesat pikë për pikë, testuam faqet para dorëzimit dhe e shkruam dokumentimin në README. | `7d13338`, `d35424d`, `131f196`, `ae6d43a`, `a700c15` |
 
 ---
 
@@ -497,4 +498,4 @@ Faqet i kam testuar vetë në shfletues (F12, pastaj ikona e telefonit për madh
 
 | Mjeti | Pjesët ku është përdorur | Çfarë kemi verifikuar ose ndryshuar |
 | --- | --- | --- |
-| Claude Code (Anthropic) | Kontrolli i projektit sipas kërkesave; `css/kontakti.css`, `js/kontakti.js`; filtrat në telefon; atributet e formularit të porosisë; tekstet "demonstrim"; përditësimi i këtij README | I hapëm të gjitha faqet dhe i testuam vetë: formularin me emër më të shkurtër se 3 karaktere, filtrat pa rezultate, shportën dhe pamjen në telefon. E lexuam kodin rresht për rresht që ta dimë ta shpjegojmë në prezantim, dhe i ndryshuam disa tekste e mesazhe gabimi. |
+| Claude Code (Anthropic) | Kontrolli i projektit sipas kërkesave; `public/css/kontakti.css`, `js/kontakti.js`; filtrat në telefon; atributet e formularit të porosisë; tekstet "demonstrim"; fokusi me Tab te formularët; galeria e orës me butona; numëruesi i karaktereve; përditësimi i këtij README | I hapëm të gjitha faqet dhe i testuam vetë: formularin me emër më të shkurtër se 3 karaktere, filtrat pa rezultate, galerinë me Tab dhe Enter, numëruesin, shportën dhe pamjen në 360 px e 1000 px. E lexuam kodin rresht për rresht që ta dimë ta shpjegojmë në prezantim, dhe i ndryshuam disa tekste e mesazhe gabimi. |
