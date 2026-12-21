@@ -58,6 +58,17 @@
     opacity: 1;
 }
 
+.foto-vogel {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.foto-vogel:focus-visible img {
+    border-color: #b08d57;
+    opacity: 1;
+}
+
 .ora-info h1 {
     margin-bottom: 10px;
     font-size: 44px;

@@ -66,13 +66,22 @@ function shfaqGalerine() {
     fotoKryesore.alt = ora.marka + " " + ora.emri;
 
     for (let i = 0; i < ora.galeria.length; i++) {
+        // Butoni e ben foton te arritshme me Tab dhe Enter
+        const butoni = document.createElement("button");
+        butoni.type = "button";
+        butoni.className = "foto-vogel";
+        butoni.setAttribute("aria-label", "Shfaq foton " + (i + 1) + " te " + ora.marka + " " + ora.emri);
+
         const foto = document.createElement("img");
         foto.src = ora.galeria[i];
-        foto.alt = "Foto " + (i + 1);
-        foto.addEventListener("click", function () {
+        foto.alt = "";
+        butoni.appendChild(foto);
+
+        butoni.addEventListener("click", function () {
             fotoKryesore.src = ora.galeria[i];
+            fotoKryesore.alt = ora.marka + " " + ora.emri + " - foto " + (i + 1);
         });
-        vendi.appendChild(foto);
+        vendi.appendChild(butoni);
     }
 }
 
