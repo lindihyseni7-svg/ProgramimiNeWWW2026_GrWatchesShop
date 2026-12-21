@@ -54,3 +54,12 @@
     color: #2e7d4f;
     font-weight: 700;
 }
+
+.numeruesi {
+    display: block;
+    margin-top: 4px;
+    color: #4f535a;
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+}

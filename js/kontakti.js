@@ -25,4 +25,19 @@ document.getElementById("formaKontaktit").addEventListener("submit", function (e
     pergjigja.textContent = "Faleminderit, " + emri + "! Tema: " + tema + ". Email: " + email +
         ". Ky eshte demonstrim: mesazhi nuk u dergua dhe nuk u ruajt askund.";
     event.target.reset();
+    numeruesi.textContent = "0 karaktere (minimumi 10)";
+});
+
+// Numeruesi i karaktereve perditesohet gjate shkrimit
+const fushaMesazhit = document.getElementById("mesazhi");
+const numeruesi = document.getElementById("numeruesi");
+
+fushaMesazhit.addEventListener("input", function () {
+    const gjatesia = fushaMesazhit.value.trim().length;
+    numeruesi.textContent = gjatesia + " karaktere (minimumi 10)";
+    if (gjatesia >= 10) {
+        numeruesi.style.color = "#2e7d4f";
+    } else {
+        numeruesi.style.color = "#4f535a";
+    }
 });
