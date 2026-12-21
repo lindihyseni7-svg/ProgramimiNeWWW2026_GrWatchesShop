@@ -342,9 +342,13 @@ button:focus-visible {
     outline-offset: 2px;
 }
 
-.fusha input:focus,
-.fusha select:focus {
-    outline: none;
+/* Fokusi me Tab duket qarte edhe te fushat e formave */
+.fusha input:focus-visible,
+.fusha select:focus-visible,
+.fusha textarea:focus-visible,
+.kutia input:focus-visible {
+    outline: 2px solid #b08d57;
+    outline-offset: 2px;
     border-color: #b08d57;
 }
 
