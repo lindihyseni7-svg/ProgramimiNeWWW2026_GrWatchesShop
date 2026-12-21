@@ -32,8 +32,9 @@ Dyqan online për orë dore: 44 orë nga 26 marka botërore, me kërkim, filtra,
 12. [UI/UX dhe aksesueshmëria](#uiux-dhe-aksesueshmëria)
 13. [Versionet e ardhshme](#versionet-e-ardhshme)
 14. [Burimet](#burimet)
-15. [Ekipi dhe ndarja e punës](#ekipi-dhe-ndarja-e-punës)
-16. [Përdorimi i AI-së](#përdorimi-i-ai-së)
+15. [Testimi](#testimi)
+16. [Ekipi dhe ndarja e punës](#ekipi-dhe-ndarja-e-punës)
+17. [Përdorimi i AI-së](#përdorimi-i-ai-së)
 
 ---
 
@@ -460,12 +461,24 @@ Versioni aktual është front-end: porositë nuk ruhen në server dhe stoku nuk 
 
 ## Burimet
 
-- **Fotot lokale** (`public/images`): **[PLOTËSO: për çdo foto burimi, autori dhe licenca; për fotot vetjake shkruani "krijuar nga grupi"]**
-- **Fotot e tjera** janë nga [Unsplash](https://unsplash.com) dhe përdoren sipas [licencës së Unsplash](https://unsplash.com/license). Të drejtat u takojnë fotografëve të tyre.
+- **Fotot lokale** (`public/images`): janë marrë nga faqet zyrtare të markave të orëve dhe përdoren vetëm për qëllime mësimore. Të drejtat u takojnë markave përkatëse.
+- **Fotot e orëve te `js/data.js`** (104 linqe) janë nga [Unsplash](https://unsplash.com) dhe përdoren sipas [licencës së Unsplash](https://unsplash.com/license). Të drejtat u takojnë fotografëve të tyre.
 - **Fontet:** [Google Fonts](https://fonts.google.com) (Playfair Display, Manrope).
 - **Dokumentacioni:** [MDN Web Docs](https://developer.mozilla.org), [react.dev](https://react.dev), [vite.dev](https://vite.dev).
 - **Vegla:** [Node.js](https://nodejs.org) dhe npm, [Vite](https://vite.dev).
 - **UI/UX:** [10 Usability Heuristics (Nielsen Norman Group)](https://www.nngroup.com/articles/ten-usability-heuristics/), [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+
+---
+
+## Testimi
+
+Faqet i kam testuar vetë në shfletues (F12, pastaj ikona e telefonit për madhësitë e ekranit):
+
+- **360 px dhe 1000 px:** faqet shfaqen mirë në të dyja madhësitë; menuja, kartat e orëve dhe format përshtaten me ekranin.
+- **Tab-i nëpër faqe:** me Tab arrihen lidhjet, butonat dhe fushat e formave te `kontakti.html`, `porosia.html` dhe filtrat e ballinës; elementi aktiv merr kornizë ari. Te `ora.html` fotot e vogla arrihen me Tab dhe me Enter ndërrojnë foton e madhe.
+- **Forma e kontaktit:** me emër më të shkurtër se 3 karaktere shfaqet mesazhi i gabimit; numëruesi i mesazhit rritet gjatë shkrimit, bëhet i gjelbër në 10 karaktere dhe kthehet në 0 pas dërgimit.
+- **Filtrat pa rezultate:** shfaqet mesazhi "Nuk u gjet asnjë orë" dhe butoni "Shfaq të gjitha oret" i kthen të gjitha orët.
+- **Shporta:** orët shtohen në shportë, numri dhe totali përditësohen dhe shporta mbetet edhe pas rifreskimit të faqes.
 
 ---
 
